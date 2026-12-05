@@ -33,10 +33,7 @@
   </script>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
       background-color: #E7E1D4;
@@ -44,36 +41,19 @@
       margin: 0;
       -webkit-tap-highlight-color: transparent;
     }
-
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     @keyframes slideUp {
-      from {
-        transform: translateY(24px);
-        opacity: 0;
-      }
-      to {
-        transform: translateY(0);
-        opacity: 1;
-      }
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
     }
-    .animate-slide-up {
-      animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .animate-slide-up { animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
     .dhaba-pattern {
       background-image: radial-gradient(rgba(234, 179, 8, 0.16) 1px, transparent 1px);
       background-size: 14px 14px;
     }
-
-    /* Circular framing for uploaded Swad Gali Dhaba seal logo (1796409650938.png) */
-    /* Circular framing for embedded Swad Gali Dhaba seal logo */
     .brand-logo-frame {
       background: radial-gradient(circle at center, #FDF8EE 65%, #EFE5CC 100%);
       overflow: hidden;
@@ -92,19 +72,14 @@
 </head>
 <body class="min-h-screen flex justify-center items-start">
 
-  <!-- Mobile App Container -->
   <div id="appShell" class="w-full max-w-[430px] min-h-screen bg-dhabaCream shadow-2xl relative flex flex-col overflow-x-hidden border-x border-stone-300/70">
 
     <!-- Top Brand Header -->
     <header class="bg-dhabaGreen text-dhabaCream dhaba-pattern pt-3.5 pb-3.5 px-3.5 rounded-b-3xl shadow-md sticky top-0 z-20">
       <div class="flex items-center justify-between gap-2">
-        <!-- Brand Logo + Title -->
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-16 h-16 rounded-full border-2 border-dhabaGold shadow-lg shrink-0 brand-logo-frame ring-2 ring-dhabaGreenDark/40">
-            <img
-              alt="स्वाद गली ढाबा लोगो"
-              class="brand-logo-img sgd-brand-logo"
-            />
+            <img alt="स्वाद गली ढाबा लोगो" class="brand-logo-img sgd-brand-logo" />
           </div>
           <div class="min-w-0">
             <h1 class="text-lg font-extrabold tracking-wide text-white leading-tight truncate">स्वाद गली ढाबा</h1>
@@ -118,28 +93,18 @@
           </div>
         </div>
 
-        <!-- Quick Profile & Settings Shortcut -->
         <div class="flex flex-col gap-1.5 shrink-0">
-          <button
-            type="button"
-            id="headerProfileBtn"
-            class="bg-white/15 hover:bg-white/25 text-white border border-dhabaGold/50 px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 transition active:scale-95 cursor-pointer"
-          >
+          <button type="button" id="headerProfileBtn" class="bg-white/15 hover:bg-white/25 text-white border border-dhabaGold/50 px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 transition active:scale-95 cursor-pointer">
             <span>👤</span>
             <span id="headerProfileLabel">Profile</span>
           </button>
-          <button
-            type="button"
-            id="headerEditMenuBtn"
-            class="bg-dhabaGold text-dhabaCharcoal hover:bg-yellow-400 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shadow flex items-center justify-center gap-1 transition active:scale-95 cursor-pointer"
-          >
-            <span>⚙️</span>
+          <button type="button" id="headerEditMenuBtn" class="bg-dhabaGold text-dhabaCharcoal hover:bg-yellow-400 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shadow flex items-center justify-center gap-1 transition active:scale-95 cursor-pointer">
+            <span id="ownerLockIcon">🔒</span>
             <span>Settings</span>
           </button>
         </div>
       </div>
 
-      <!-- Timing & Seoni Pincode Strip -->
       <div class="mt-2.5 bg-dhabaGreenDark/85 border border-dhabaGold/35 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 text-[10px]">
         <div class="flex items-center gap-1.5 min-w-0">
           <span id="headerOpenDot" class="w-2 h-2 rounded-full bg-green-400 shrink-0"></span>
@@ -150,7 +115,6 @@
         </span>
       </div>
 
-      <!-- Search Bar (Shown on Menu Tab) -->
       <div id="searchContainer" class="mt-2.5 relative">
         <input
           type="text"
@@ -161,68 +125,44 @@
         <svg class="w-4 h-4 text-dhabaGreen absolute left-3 top-2.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
         </svg>
-        <button
-          type="button"
-          id="clearSearchBtn"
-          class="hidden absolute right-2 top-1.5 text-stone-500 hover:text-dhabaCharcoal text-sm font-bold px-2 py-0.5 rounded cursor-pointer"
-          aria-label="खोज साफ़ करें"
-        >
-          ✕
-        </button>
+        <button type="button" id="clearSearchBtn" class="hidden absolute right-2 top-1.5 text-stone-500 hover:text-dhabaCharcoal text-sm font-bold px-2 py-0.5 rounded cursor-pointer" aria-label="खोज साफ़ करें">✕</button>
       </div>
     </header>
 
     <!-- Main Tab Content -->
     <main class="flex-1 pb-28">
 
-      <!-- ==================== TAB 1: MENU ==================== -->
+      <!-- TAB 1: MENU -->
       <section id="tab-menu" class="px-3.5 pt-3.5 space-y-3.5">
-        <!-- Welcome & Seoni Delivery Banner -->
         <div class="bg-gradient-to-r from-dhabaGreenDark via-dhabaGreen to-[#246652] rounded-2xl p-3.5 text-dhabaCream shadow-md border border-dhabaGold/50 relative overflow-hidden">
           <div class="relative z-10 flex items-center justify-between gap-3">
             <div class="flex-1 min-w-0">
               <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                <span class="bg-dhabaGold text-dhabaCharcoal text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase">
-                  Seoni City Only
-                </span>
-                <span class="bg-white/15 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">
-                  Pincode: <span id="bannerPincodeText">480661</span>
-                </span>
+                <span class="bg-dhabaGold text-dhabaCharcoal text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase">Seoni City Only</span>
+                <span class="bg-white/15 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">Pincode: <span id="bannerPincodeText">480661</span></span>
               </div>
-              <h2 class="text-sm font-extrabold text-white leading-snug">
-                Food Delivery Available Only in Seoni City (480661)
-              </h2>
-              <p class="text-[11px] text-dhabaGoldLight font-semibold mt-1">
-                🕒 Shop Open Timing: <span id="bannerTimingText">10:30 AM – 10:00 PM</span>
-              </p>
+              <h2 class="text-sm font-extrabold text-white leading-snug">Food Delivery Available Only in Seoni City (480661)</h2>
+              <p class="text-[11px] text-dhabaGoldLight font-semibold mt-1">🕒 Shop Open Timing: <span id="bannerTimingText">10:30 AM – 10:00 PM</span></p>
             </div>
             <div class="w-16 h-16 rounded-full border-2 border-dhabaGold shadow-lg shrink-0 brand-logo-frame">
-              <img
-                alt="स्वाद गली ढाबा"
-                class="brand-logo-img sgd-brand-logo"
-              />
+              <img alt="स्वाद गली ढाबा" class="brand-logo-img sgd-brand-logo" />
             </div>
           </div>
           <div class="w-24 h-24 rounded-full bg-dhabaGold/15 absolute -right-6 -bottom-6 pointer-events-none"></div>
         </div>
 
-        <!-- Live Shop Status + Free Delivery Strip -->
         <div class="flex items-center justify-between gap-2 bg-dhabaCard border border-stone-200 rounded-xl px-3 py-2 text-xs shadow-sm">
           <div id="liveShopStatusBadge" class="flex items-center gap-1.5 text-dhabaGreen font-extrabold">
             <span class="w-2.5 h-2.5 rounded-full bg-green-600 inline-block"></span>
             <span>अभी खुला है (Open Now)</span>
           </div>
-          <div id="freeDeliveryBadge" class="text-stone-700 font-bold">
-            ₹299+ पर फ्री डिलीवरी
-          </div>
+          <div id="freeDeliveryBadge" class="text-stone-700 font-bold">₹299+ पर फ्री डिलीवरी</div>
         </div>
 
-        <!-- Category Pills -->
         <div class="sticky top-[168px] z-10 bg-dhabaCream/95 backdrop-blur-sm py-2 -mx-3.5 px-3.5 border-b border-stone-200/70">
           <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
         </div>
 
-        <!-- Menu Items -->
         <div>
           <div class="flex items-center justify-between mb-2.5">
             <h3 id="activeCategoryHeading" class="text-sm font-extrabold text-dhabaCharcoal">सभी व्यंजन (All Menu Items)</h3>
@@ -232,205 +172,153 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 2: OFFERS (WITH EDIT MODE) ==================== -->
+      <!-- TAB 2: OFFERS -->
       <section id="tab-offers" class="hidden px-3.5 pt-4 space-y-4">
         <div class="bg-dhabaGreen text-white rounded-2xl p-4 shadow-md border border-dhabaGold/40 flex items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-extrabold">खास ऑफर्स और कूपन</h2>
-            <p class="text-[11px] text-dhabaCream/90 mt-0.5">ग्राहकों के लिए ऑफर्स चुनें या एडिट करें</p>
+            <p class="text-[11px] text-dhabaCream/90 mt-0.5">ग्राहकों के लिए ऑफर्स चुनें या एडिट करें (Owner Only)</p>
           </div>
-          <button
-            type="button"
-            id="toggleEditOffersBtn"
-            class="bg-dhabaGold hover:bg-yellow-400 text-dhabaCharcoal font-extrabold text-xs px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition active:scale-95 cursor-pointer shrink-0"
-          >
-            <span>✏️</span>
+          <button type="button" id="toggleEditOffersBtn" class="bg-dhabaGold hover:bg-yellow-400 text-dhabaCharcoal font-extrabold text-xs px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition active:scale-95 cursor-pointer shrink-0">
+            <span>🔒</span>
             <span id="toggleEditOffersLabel">Edit Offers</span>
           </button>
         </div>
 
-        <!-- Add / Edit Offer Form (Shown when Edit Mode is ON) -->
         <div id="offerEditorPanel" class="hidden bg-dhabaCard border-2 border-dhabaGold rounded-2xl p-4 shadow-md space-y-3 animate-slide-up">
           <div class="flex items-center justify-between border-b border-stone-200 pb-2">
             <h3 id="offerEditorHeading" class="text-sm font-extrabold text-dhabaGreen">+ नया ऑफर जोड़ें / बदलें</h3>
             <button type="button" id="cancelOfferEditBtn" class="hidden text-xs font-bold text-red-600 underline cursor-pointer">Cancel Edit</button>
           </div>
-
           <input type="hidden" id="editOfferId" value="" />
-
           <div class="space-y-2.5">
             <div>
-              <label for="offerCodeInput" class="block text-xs font-bold text-stone-700 mb-1">कूपन कोड (Coupon Code) *</label>
-              <input
-                type="text"
-                id="offerCodeInput"
-                placeholder="जैसे: SWAD15 या SEONI50"
-                class="w-full text-sm uppercase px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-dhabaGreen"
-              />
+              <label for="offerCodeInput" class="block text-xs font-bold text-stone-700 mb-1">कूपन कोड *</label>
+              <input type="text" id="offerCodeInput" placeholder="जैसे: SWAD15 या SEONI50" class="w-full text-sm uppercase px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white" />
             </div>
-
             <div>
-              <label for="offerTitleInput" class="block text-xs font-bold text-stone-700 mb-1">ऑफर का शीर्षक (Offer Title) *</label>
-              <input
-                type="text"
-                id="offerTitleInput"
-                placeholder="जैसे: फर्स्ट ऑर्डर व ढाबा थाली स्पेशल"
-                class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-dhabaGreen"
-              />
+              <label for="offerTitleInput" class="block text-xs font-bold text-stone-700 mb-1">ऑफर का शीर्षक *</label>
+              <input type="text" id="offerTitleInput" placeholder="जैसे: फर्स्ट ऑर्डर व ढाबा थाली स्पेशल" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white" />
             </div>
-
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label for="offerTypeSelect" class="block text-xs font-bold text-stone-700 mb-1">छूट का प्रकार</label>
-                <select
-                  id="offerTypeSelect"
-                  class="w-full text-xs font-bold px-3 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-dhabaGreen"
-                >
+                <select id="offerTypeSelect" class="w-full text-xs font-bold px-3 py-2.5 rounded-xl border border-stone-300 bg-white">
                   <option value="percent">प्रतिशत (% OFF)</option>
                   <option value="flat">सीधी छूट (₹ Flat OFF)</option>
                 </select>
               </div>
               <div>
                 <label for="offerValueInput" class="block text-xs font-bold text-stone-700 mb-1">छूट मान (% या ₹) *</label>
-                <input
-                  type="number"
-                  id="offerValueInput"
-                  min="1"
-                  placeholder="15"
-                  class="w-full text-sm px-3 py-2 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-dhabaGreen"
-                />
+                <input type="number" id="offerValueInput" min="1" placeholder="15" class="w-full text-sm px-3 py-2 rounded-xl border border-stone-300 bg-white" />
               </div>
             </div>
-
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label for="offerMinOrderInput" class="block text-xs font-bold text-stone-700 mb-1">न्यूनतम ऑर्डर (₹)</label>
-                <input
-                  type="number"
-                  id="offerMinOrderInput"
-                  min="0"
-                  placeholder="0"
-                  class="w-full text-sm px-3 py-2 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-dhabaGreen"
-                />
+                <input type="number" id="offerMinOrderInput" min="0" placeholder="0" class="w-full text-sm px-3 py-2 rounded-xl border border-stone-300 bg-white" />
               </div>
               <div>
                 <label for="offerMaxDiscountInput" class="block text-xs font-bold text-stone-700 mb-1">अधिकतम छूट (₹)</label>
-                <input
-                  type="number"
-                  id="offerMaxDiscountInput"
-                  min="0"
-                  placeholder="100"
-                  class="w-full text-sm px-3 py-2 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-dhabaGreen"
-                />
+                <input type="number" id="offerMaxDiscountInput" min="0" placeholder="100" class="w-full text-sm px-3 py-2 rounded-xl border border-stone-300 bg-white" />
               </div>
             </div>
-
             <div>
-              <label for="offerDescInput" class="block text-xs font-bold text-stone-700 mb-1">ऑफर विवरण (Description)</label>
-              <input
-                type="text"
-                id="offerDescInput"
-                placeholder="जैसे: सिवनी शहर के सभी ऑर्डर पर लागू"
-                class="w-full text-sm px-3.5 py-2 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-dhabaGreen"
-              />
+              <label for="offerDescInput" class="block text-xs font-bold text-stone-700 mb-1">ऑफर विवरण</label>
+              <input type="text" id="offerDescInput" placeholder="जैसे: सिवनी शहर के सभी ऑर्डर पर लागू" class="w-full text-sm px-3.5 py-2 rounded-xl border border-stone-300 bg-white" />
             </div>
           </div>
-
           <div class="grid grid-cols-2 gap-2.5 pt-1">
-            <button
-              type="button"
-              id="saveOfferBtn"
-              class="w-full bg-dhabaGreen hover:bg-dhabaGreenDark text-white font-extrabold text-xs py-3 rounded-xl shadow transition cursor-pointer"
-            >
-              💾 ऑफर सेव करें
-            </button>
-            <button
-              type="button"
-              id="resetOffersBtn"
-              class="w-full bg-stone-200 hover:bg-stone-300 text-dhabaCharcoal font-bold text-xs py-3 rounded-xl transition cursor-pointer"
-            >
-              ↺ Default Offers
-            </button>
+            <button type="button" id="saveOfferBtn" class="w-full bg-dhabaGreen hover:bg-dhabaGreenDark text-white font-extrabold text-xs py-3 rounded-xl shadow transition cursor-pointer">💾 ऑफर सेव करें</button>
+            <button type="button" id="resetOffersBtn" class="w-full bg-stone-200 hover:bg-stone-300 text-dhabaCharcoal font-bold text-xs py-3 rounded-xl transition cursor-pointer">↺ Default Offers</button>
           </div>
         </div>
 
-        <!-- Dynamic Offers List -->
         <div id="offersListContainer" class="space-y-3"></div>
 
-        <!-- Permanent Seoni Free Delivery Info Card -->
         <div class="bg-dhabaCard border border-stone-200 rounded-2xl p-4 shadow-sm space-y-1.5">
           <div class="flex items-center justify-between">
             <span class="bg-dhabaGold text-dhabaCharcoal text-xs font-extrabold px-2.5 py-1 rounded-lg">SEONI FREE DELIVERY</span>
             <span class="text-xs font-bold text-dhabaGreen">Pincode 480661</span>
           </div>
           <h3 class="font-bold text-sm text-dhabaCharcoal pt-1">सिवनी शहर में मुफ्त होम डिलीवरी</h3>
-          <p class="text-xs text-stone-600">
-            ₹<span id="offerThresholdDisplay">299</span> या उससे अधिक के ऑर्डर पर डिलीवरी चार्ज बिल्कुल मुफ्त!
-          </p>
+          <p class="text-xs text-stone-600">₹<span id="offerThresholdDisplay">299</span> या उससे अधिक के ऑर्डर पर डिलीवरी चार्ज बिल्कुल मुफ्त!</p>
         </div>
       </section>
 
-      <!-- ==================== TAB 3: ORDERS ==================== -->
+      <!-- TAB 3: ORDERS -->
       <section id="tab-orders" class="hidden px-3.5 pt-4 space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="text-lg font-extrabold text-dhabaGreen">मेरे ऑर्डर्स (Order History)</h2>
-          <button
-            type="button"
-            id="clearOrdersBtn"
-            class="text-xs text-stone-500 hover:text-red-600 font-semibold underline cursor-pointer"
-          >
-            Clear History
-          </button>
+          <button type="button" id="clearOrdersBtn" class="text-xs text-stone-500 hover:text-red-600 font-semibold underline cursor-pointer">Clear History</button>
         </div>
         <div id="ordersHistoryList" class="space-y-3"></div>
       </section>
 
-      <!-- ==================== TAB 4: CUSTOMER PROFILE (OTP + LOCATION + ADDRESS) ==================== -->
+      <!-- TAB 4: CUSTOMER PROFILE -->
       <section id="tab-profile" class="hidden px-3.5 pt-4 space-y-4">
-        <!-- Profile Header with Circular Logo -->
         <div class="bg-dhabaGreen text-white rounded-2xl p-4 shadow-md border border-dhabaGold/50 flex items-center gap-3.5">
           <div class="w-16 h-16 rounded-full border-2 border-dhabaGold shadow-lg shrink-0 brand-logo-frame">
-            <img
-              alt="स्वाद गली ढाबा"
-              class="brand-logo-img sgd-brand-logo"
-            />
+            <img alt="स्वाद गली ढाबा" class="brand-logo-img sgd-brand-logo" />
           </div>
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-2 flex-wrap">
-              <h2 class="text-base font-extrabold text-white">कस्टमर प्रोफ़ाइल (Customer Profile)</h2>
-              <span id="profileVerifiedTopBadge" class="hidden bg-green-400 text-dhabaGreenDark text-[10px] font-extrabold px-2 py-0.5 rounded-full">
-                ✓ OTP Verified
-              </span>
+              <h2 class="text-base font-extrabold text-white">कस्टमर प्रोफ़ाइल</h2>
+              <span id="profileVerifiedTopBadge" class="hidden bg-green-400 text-dhabaGreenDark text-[10px] font-extrabold px-2 py-0.5 rounded-full">✓ OTP Verified</span>
             </div>
-            <p class="text-xs text-dhabaCream/90 mt-1">
-              मोबाइल OTP सत्यापित करें, लाइव लोकेशन ऑन करें और सिवनी (480661) का पता सेव करें।
-            </p>
+            <p class="text-xs text-dhabaCream/90 mt-1">मोबाइल OTP सत्यापित करें, लाइव लोकेशन ऑन करें और सिवनी (480661) का पता सेव करें।</p>
           </div>
         </div>
 
-        <!-- 1 & 2: Customer Mobile Number & OTP Verification -->
         <div class="bg-dhabaCard border border-stone-200 rounded-2xl p-4 shadow-sm space-y-3.5">
           <div class="flex items-center justify-between border-b border-stone-200 pb-2">
             <div class="flex items-center gap-2">
               <span class="bg-dhabaGreen text-white text-xs font-extrabold px-2.5 py-0.5 rounded-lg">1 & 2</span>
               <h3 class="text-sm font-extrabold text-dhabaCharcoal">मोबाइल नंबर और OTP वेरिफिकेशन</h3>
             </div>
-            <span id="otpStatusPill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
-              Unverified
-            </span>
+            <span id="otpStatusPill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Unverified</span>
           </div>
 
           <div>
             <label for="profileCustName" class="block text-xs font-bold text-stone-700 mb-1">कस्टमर का पूरा नाम *</label>
-            <input
-              type="text"
-              id="profileCustName"
-              placeholder="जैसे: राहुल शर्मा"
-              class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-dhabaGreen"
-            />
+            <input type="text" id="profileCustName" placeholder="जैसे: राहुल शर्मा" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-dhabaGreen" />
           </div>
 
           <div>
-            <label for="profileCustPhone" class="block text-xs font-bold text-stone-700 mb-1">कस्टमर मोबाइल नंबर (+91) *</label>
+            <label for="profileCustPhone" class="block text-xs font-bold text-stone-700 mb-1">मोबाइल नंबर (10 अंक) *</label>
             <div class="flex gap-2">
-              <div class="flex items-center bg-dhabaCream border border-ston
+              <div class="bg-stone-100 border border-stone-300 rounded-xl px-3 flex items-center text-sm font-bold text-stone-700 shrink-0">+91</div>
+              <input type="tel" id="profileCustPhone" maxlength="10" placeholder="98XXXXXXXX" class="flex-1 text-sm px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-dhabaGreen" />
+              <button type="button" id="sendOtpBtn" class="bg-dhabaGold hover:bg-yellow-400 text-dhabaCharcoal font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow transition active:scale-95 cursor-pointer shrink-0">OTP भेजें</button>
+            </div>
+            <p id="otpHelperText" class="text-[11px] text-stone-500 mt-1">OTP भेजने पर 4 अंकों का कोड जनरेट होगा।</p>
+          </div>
+
+          <div id="otpVerifyBox" class="hidden bg-dhabaCream border border-dhabaGold/50 rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label for="profileOtpInput" class="text-xs font-extrabold text-dhabaCharcoal">4-अंकों का OTP दर्ज करें</label>
+              <span id="demoOtpHintBadge" class="text-[11px] font-extrabold bg-dhabaGreen text-white px-2.5 py-0.5 rounded-full"></span>
+            </div>
+            <div class="flex gap-2">
+              <input type="tel" id="profileOtpInput" maxlength="4" placeholder="4-digit OTP" class="flex-1 text-sm tracking-widest font-bold text-center px-3 py-2 rounded-xl border border-stone-300 bg-white" />
+              <button type="button" id="verifyOtpBtn" class="bg-dhabaGreen hover:bg-dhabaGreenDark text-white font-extrabold text-xs px-4 py-2 rounded-xl shadow cursor-pointer">OTP सत्यापित करें</button>
+            </div>
+          </div>
+          <p id="otpMessageText" class="text-xs font-bold hidden"></p>
+        </div>
+
+        <div class="bg-dhabaCard border border-stone-200 rounded-2xl p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-stone-200 pb-2">
+            <div class="flex items-center gap-2">
+              <span class="bg-dhabaGreen text-white text-xs font-extrabold px-2.5 py-0.5 rounded-lg">3</span>
+              <h3 class="text-sm font-extrabold text-dhabaCharcoal">लाइव लोकेशन (GPS Location)</h3>
+            </div>
+            <span id="gpsStatusBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700">Not Captured</span>
+          </div>
+          <p class="text-xs text-stone-600">सटीक डिलीवरी के लिए अपनी लाइव लोकेशन कैप्चर करें (केवल सिवनी शहर 480661 के लिए)।</p>
+          <button type="button" id="captureLocationBtn" class="w-full bg-dhabaGreen hover:bg-dhabaGreenDark text-white font-extrabold text-xs py-2.5 rounded-xl shadow flex items-center justify-center gap-2 transition active:scale-95 cursor-pointer">
+            <span>📍</span>
+            <span>लाइव लोकेशन कैप्चर करें (Allow GPS)</span>
+          </button>
+          <div id="locationResultBox" class="hidden bg-dhabaCream border border-stone-200 rounded-xl p-3 text-xs space-y-1">
+            <p class="font-bold text-dhabaCharcoal">📌 <span id="locationAddressText">
