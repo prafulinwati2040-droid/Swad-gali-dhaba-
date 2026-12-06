@@ -1,324 +1,1323 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>स्वाद गली ढाबा | Swad Gali Dhaba - Pure Veg City Dhaba (Seoni)</title>
-  <link id="appFavicon" rel="icon" type="image/svg+xml" href="" />
-  <link id="appAppleIcon" rel="apple-touch-icon" href="" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+2.5 rounded-xl border border-stone-300 bg-white">
+                    <option value="Thali">स्पेशल थाली</option>
+                    <option value="Sabji">सब्ज़ी</option>
+                    <option value="Dal & Rice">दाल और चावल</option>
+                    <option value="Roti">रोटी / पराठा</option>
+                    <option value="Snacks & Drinks">स्नैक्स और पेय</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="newItemPrice" class="block text-xs font-bold text-stone-700 mb-1">कीमत (₹) *</label>
+                  <input type="number" id="newItemPrice" required min="1" placeholder="180" class="w-full text-sm px-3 py-2 rounded-xl border border-stone-300 bg-white" />
+                </div>
+              </div>
+              <div>
+                <label for="newItemDesc" class="block text-xs font-bold text-stone-700 mb-1">विवरण</label>
+                <input type="text" id="newItemDesc" placeholder="जैसे: ताज़ा पनीर और शाही ग्रेवी" class="w-full text-sm px-3 py-2 rounded-xl border border-stone-300 bg-white" />
+              </div>
+              <div>
+                <label for="newItemImage" class="block text-xs font-bold text-stone-700 mb-1">फ़ोटो चुनें या लिंक दें</label>
+                <input type="file" id="newItemImageFile" accept="image/*" class="block w-full text-[11px] text-stone-600 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs font-bold file:bg-dhabaGold file:text-dhabaCharcoal mb-1.5 cursor-pointer" />
+                <input type="url" id="newItemImage" placeholder="https://... (वैकल्पिक)" class="w-full text-xs px-3 py-2 rounded-xl border border-stone-300 bg-white" />
+              </div>
+              <button type="submit" class="w-full bg-dhabaGold hover:bg-yellow-400 text-dhabaCharcoal font-extrabold text-xs py-2.5 rounded-xl shadow cursor-pointer">+ मेनू में जोड़ें</button>
+</form>
+            <div class="bg-dhabaCard rounded-2xl p-3.5 border border-stone-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-extrabold text-dhabaCharcoal">मौजूदा मेनू आइटम्स (कीमत / उपलब्धता)</h4>
+                <button type="button" id="resetMenuBtn" class="text-[11px] text-red-600 font-bold underline cursor-pointer">Reset Default</button>
+              </div>
+              <div id="manageMenuList" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
 
+          <div id="stepPanel-3" class="step-panel hidden space-y-3">
+            <div class="bg-dhabaCard rounded-2xl p-3.5 border border-stone-200 space-y-2.5">
+              <h4 class="text-xs font-extrabold text-dhabaGreen uppercase tracking-wider">Step 3: ऑफर्स और कूपन नियंत्रण</h4>
+              <p class="text-xs text-stone-600">ऑफर्स टैब में जाकर नए कूपन जोड़ें, एडिट करें या हटाएं।</p>
+              <button type="button" id="jumpToOffersTabBtn" class="w-full bg-dhabaGold hover:bg-yellow-400 text-dhabaCharcoal font-extrabold text-xs py-2.5 rounded-xl shadow cursor-pointer">🏷️ ऑफर्स टैब खोलें</button>
+            </div>
+          </div>
+
+          <div id="stepPanel-4" class="step-panel hidden space-y-3">
+            <div class="bg-dhabaCard rounded-2xl p-3.5 border border-stone-200 space-y-3">
+              <h4 class="text-xs font-extrabold text-dhabaGreen uppercase tracking-wider">Step 4: सिवनी डिलीवरी नियम</h4>
+              <div>
+                <label for="cfgPincode" class="block text-xs font-bold text-stone-700 mb-1">अनुमत पिनकोड (Seoni)</label>
+                <input type="text" id="cfgPincode" maxlength="6" class="w-full text-sm font-bold px-3 py-2 rounded-xl border border-stone-300 bg-white" />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="cfgDeliveryFee" class="block text-xs font-bold text-stone-700 mb-1">डिलीवरी चार्ज (₹)</label>
+                  <input type="number" id="cfgDeliveryFee" min="0" class="w-full text-sm px-3 py-2 rounded-xl border border-stone-300 bg-white" />
+                </div>
+                <div>
+                  <label for="cfgFreeThreshold" class="block text-xs font-bold text-stone-700 mb-1">फ़्री डिलीवरी सीमा (₹)</label>
+                  <input type="number" id="cfgFreeThreshold" min="0" class="w-full text-sm px-3 py-2 rounded-xl border border-stone-300 bg-white" />
+                </div>
+              </div>
+              <button type="button" id="saveDeliveryCfgBtn" class="w-full bg-dhabaGreen hover:bg-dhabaGreenDark text-white font-extrabold text-xs py-2.5 rounded-xl shadow cursor-pointer">Step 4 डिलीवरी नियम सेव करें</button>
+            </div>
+          </div>
+
+          <div id="stepPanel-5" class="step-panel hidden space-y-3">
+            <div class="bg-dhabaCard rounded-2xl p-3.5 border border-stone-200 space-y-3">
+              <h4 class="text-xs font-extrabold text-dhabaGreen uppercase tracking-wider">Step 5: WhatsApp व पेमेंट मोड (COD / UPI)</h4>
+              <div>
+                <label for="cfgWhatsapp" class="block text-xs font-bold text-stone-700 mb-1">ढाबा WhatsApp नंबर (देश कोड सहित)</label>
+                <input type="tel" id="cfgWhatsapp" placeholder="919111230288" class="w-full text-sm px-3 py-2 rounded-xl border border-stone-300 bg-white" />
+              </div>
+              <div class="space-y-2 pt-1">
+                <p class="text-xs font-bold text-stone-700">सक्रिय पेमेंट विकल्प:</p>
+                <label class="flex items-center justify-between bg-dhabaCream p-2.5 rounded-xl border border-stone-200 cursor-pointer">
+                  <span class="text-xs font-bold text-dhabaCharcoal">💵 Cash on Delivery (COD) चालू रखें</span>
+                  <input type="checkbox" id="cfgAllowCod" class="w-4 h-4 accent-dhabaGreen" />
+                </label>
+                <label class="flex items-center justify-between bg-dhabaCream p-2.5 rounded-xl border border-stone-200 cursor-pointer">
+                  <span class="text-xs font-bold text-dhabaCharcoal">📲 Pay Online (UPI) चालू रखें</span>
+                  <input type="checkbox" id="cfgAllowUpi" class="w-4 h-4 accent-dhabaGreen" />
+                </label>
+              </div>
+              <div>
+                <label for="cfgUpiId" class="block text-xs font-bold text-stone-700 mb-1">ढाबा UPI ID</label>
+                <input type="text" id="cfgUpiId" placeholder="swadgalidhaba@upi" class="w-full text-sm px-3 py-2 rounded-xl border border-stone-300 bg-white" />
+              </div>
+              <button type="button" id="savePaymentCfgBtn" class="w-full bg-dhabaGreen hover:bg-dhabaGreenDark text-white font-extrabold text-xs py-2.5 rounded-xl shadow cursor-pointer">Step 5 पेमेंट सेटिंग्स सेव करें</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-dhabaCard border-t border-stone-200 px-4 py-3 flex items-center justify-between gap-2">
+          <button type="button" id="prevStepBtn" class="px-3.5 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-dhabaCharcoal font-extrabold text-xs disabled:opacity-40 cursor-pointer">← पिछला</button>
+          <span id="stepFooterIndicator" class="text-xs font-extrabold text-dhabaGreen">Step 1 / 5</span>
+          <button type="button" id="nextStepBtn" class="px-4 py-2 rounded-xl bg-dhabaGold hover:bg-yellow-400 text-dhabaCharcoal font-extrabold text-xs cursor-pointer">अगला →</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 bg-dhabaCharcoal text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl z-50 border border-dhabaGold/50"></div>
+</div>
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            dhabaGreen: '#1B4D3E',
-            dhabaGreenDark: '#12362B',
-            dhabaCream: '#FAF6EE',
-            dhabaCard: '#FFFDF9',
-            dhabaGold: '#EAB308',
-            dhabaGoldLight: '#FEF08A',
-            dhabaCharcoal: '#1E2421'
-          },
-          fontFamily: {
-            sans: ['"Noto Sans Devanagari"', '"Poppins"', 'sans-serif']
+    const BRAND_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+      <defs>
+        <radialGradient id="bgGrad" cx="50%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="#FFFDF7"/>
+          <stop offset="100%" stop-color="#F2E7CF"/>
+        </radialGradient>
+      </defs>
+      <circle cx="120" cy="120" r="114" fill="url(#bgGrad)" stroke="#1B4D3E" stroke-width="8"/>
+      <circle cx="120" cy="120" r="102" fill="none" stroke="#EAB308" stroke-width="3.5" stroke-dasharray="6 4"/>
+      <text x="120" y="54" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="21" font-weight="800" fill="#1B4D3E">स्वाद गली ढाबा</text>
+      <circle cx="120" cy="122" r="44" fill="#1B4D3E" stroke="#EAB308" stroke-width="4"/>
+      <path d="M92 124 Q120 152 148 124 Z" fill="#EAB308"/>
+      <path d="M104 104 Q100 94 106 86 M120 102 Q116 90 122 82 M136 104 Q132 94 138 86" fill="none" stroke="#FEF08A" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="120" cy="116" r="8" fill="#16A34A" stroke="#FFF" stroke-width="2"/>
+      <text x="120" y="186" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#12362B" letter-spacing="1">PURE VEG • SEONI</text>
+      <text x="120" y="206" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#B45309">480661</text>
+    </svg>`;
+    const BRAND_LOGO_DATA_URL = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(BRAND_LOGO_SVG);
+
+    function applyBrandLogoEverywhere() {
+      document.querySelectorAll('.sgd-brand-logo').forEach(img => {
+        img.src = BRAND_LOGO_DATA_URL;
+      });
+      const fav = document.getElementById('appFavicon');
+      const apple = document.getElementById('appAppleIcon');
+      if (fav) fav.href = BRAND_LOGO_DATA_URL;
+      if (apple) apple.href = BRAND_LOGO_DATA_URL;
+    }
+
+    function makeDishThumb(label, bgHex, accentHex) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+        <rect width="160" height="160" rx="24" fill="${bgHex}"/>
+        <circle cx="80" cy="76" r="44" fill="#FFFFFF" stroke="${accentHex}" stroke-width="5"/>
+        <circle cx="80" cy="76" r="30" fill="${accentHex}" opacity="0.18"/>
+        <text x="80" y="83" text-anchor="middle" font-size="30">🍲</text>
+        <text x="80" y="138" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="15" font-weight="800" fill="#1E2421">${label}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const OWNER_PHONE = '9111230288';
+    const OWNER_PIN = '9111';
+
+    const STORAGE_KEYS = {
+      MENU: 'sgd_menu_v2',
+      ORDERS: 'sgd_orders_v2',
+      OFFERS: 'sgd_offers_v2',
+      CONFIG: 'sgd_config_v2',
+      PROFILE: 'sgd_profile_v2',
+      OWNER_UNLOCKED: 'sgd_owner_unlocked_v1'
+    };
+
+    const DEFAULT_CONFIG = {
+      shopNameHi: 'स्वाद गली ढाबा',
+      shopNameEn: 'SWAD GALI DHABA',
+      openTime: '10:30 AM',
+      closeTime: '10:00 PM',
+      shopIsOpen: true,
+      allowedPincode: '480661',
+      deliveryFee: 25,
+      freeDeliveryThreshold: 299,
+      whatsappNumber: '919111230288',
+      allowCod: true,
+      allowUpi: true,
+      upiId: 'swadgalidhaba@upi'
+    };
+
+    const DEFAULT_MENU = [
+      { id: 'item-1', name: 'स्पेशल देसी ढाबा थाली', category: 'Thali', price: 180, desc: 'पनीर सब्ज़ी, दाल तड़का, 4 तवा रोटी, जीरा राइस, सलाद व पापड़', available: true, image: makeDishThumb('ढाबा थाली', '#FEF3C7', '#D97706') },
+      { id: 'item-2', name: 'शाही पनीर मसाला', category: 'Sabji', price: 160, desc: 'ताज़ा मलाईदार पनीर और मसालेदार ग्रेवी के साथ', available: true, image: makeDishThumb('शाही पनीर', '#FFEDD5', '#EA580C') },
+      { id: 'item-3', name: 'कढ़ाई पनीर', category: 'Sabji', price: 170, desc: 'शिमला मिर्च, प्याज़ और ताज़े कुटे मसालों के साथ चटपटा पनीर', available: true, image: makeDishThumb('कढ़ाई पनीर', '#FEE2E2', '#DC2626') },
+      { id: 'item-4', name: 'आलू गोभी ढाबा स्टाइल', category: 'Sabji', price: 110, desc: 'देसी घी और हरे धनिये के साथ घर जैसा स्वादिष्ट आलू-गोभी', available: true, image: makeDishThumb('आलू गोभी', '#DCFCE7', '#16A34A') },
+      { id: 'item-5', name: 'दाल फ्राई तड़का', category: 'Dal & Rice', price: 110, desc: 'अरहर व मूंग दाल का सुनहरा देसी घी तड़का', available: true, image: makeDishThumb('दाल तड़का', '#FEF9C3', '#CA8A04') },
+      { id: 'item-6', name: 'जीरा राइस', category: 'Dal & Rice', price: 90, desc: 'खिला-खिला बासमती चावल भुने जीरे की खुशबू के साथ', available: true, image: makeDishThumb('जीरा राइस', '#E0F2FE', '#0284C7') },
+      { id: 'item-7', name: 'देसी घी तवा रोटी (2 pcs)', category: 'Roti', price: 36, desc: 'गरमा-गरम ताज़ा गेहूं की रोटी शुद्ध देसी घी के साथ', available: true, image: makeDishThumb('घी रोटी', '#FDE68A', '#B45309') },
+      { id: 'item-8', name: 'आलू प्याज़ पराठा', category: 'Roti', price: 65, desc: 'मसालेदार आलू-प्याज़ की भरपूर स्टफिंग वाला करारा पराठा', available: true, image: makeDishThumb('आलू पराठा', '#FFEDD5', '#C2410C') },
+      { id: 'item-9', name: 'मसाला छाछ / लस्सी', category: 'Snacks & Drinks', price: 45, desc: 'ठंडी और ताज़ा शुद्ध दही से बनी पारंपरिक छाछ', available: true, image: makeDishThumb('मसाला छाछ', '#E0E7FF', '#4F46E5') }
+    ];
+
+    const DEFAULT_OFFERS = [
+      { id: 'offer-swad15', code: 'SWAD15', title: 'फर्स्ट ऑर्डर व ढाबा थाली स्पेशल', desc: 'कुल बिल पर 15% की सीधी छूट (अधिकतम ₹80 तक)', type: 'percent', value: 15, minOrder: 150, maxDiscount: 80 },
+      { id: 'offer-seoni50', code: 'SEONI50', title: 'सिवनी शहर महा-ऑफर', desc: '₹349 या उससे अधिक के ऑर्डर पर ₹50 की सीधी छूट', type: 'flat', value: 50, minOrder: 349, maxDiscount: 50 }
+    ];
+
+    const CATEGORIES = [
+      { id: 'All', label: 'सभी (All)' },
+      { id: 'Thali', label: 'स्पेशल थाली' },
+      { id: 'Sabji', label: 'सब्ज़ी' },
+      { id: 'Dal & Rice', label: 'दाल और चावल' },
+      { id: 'Roti', label: 'रोटी / पराठा' },
+      { id: 'Snacks & Drinks', label: 'स्नैक्स और पेय' }
+    ];
+        function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function saveJSON(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+    }
+
+    let config = { ...DEFAULT_CONFIG, ...loadJSON(STORAGE_KEYS.CONFIG, DEFAULT_CONFIG) };
+    let menuItems = loadJSON(STORAGE_KEYS.MENU, DEFAULT_MENU);
+    let offers = loadJSON(STORAGE_KEYS.OFFERS, DEFAULT_OFFERS);
+    let orders = loadJSON(STORAGE_KEYS.ORDERS, []);
+    let profile = {
+      name: '',
+      phone: '',
+      otpSent: '',
+      otpVerified: false,
+      pincode: '480661',
+      address: '',
+      gpsAddress: '',
+      gpsCoords: ''
+    };
+    try {
+      const savedProf = JSON.parse(localStorage.getItem(STORAGE_KEYS.PROFILE) || 'null');
+      if (savedProf) profile = { ...profile, ...savedProf };
+    } catch (e) {}
+
+    let isOwnerUnlocked = sessionStorage.getItem(STORAGE_KEYS.OWNER_UNLOCKED) === '1';
+    let pendingOwnerAction = null;
+
+    let cart = {};
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let appliedCoupon = null;
+    let currentSettingsStep = 1;
+    let editOffersMode = false;
+    let uploadedItemImageDataUrl = '';
+
+    const el = {
+      searchInput: document.getElementById('searchInput'),
+      clearSearchBtn: document.getElementById('clearSearchBtn'),
+      categoryTabs: document.getElementById('categoryTabs'),
+      menuList: document.getElementById('menuList'),
+      activeCategoryHeading: document.getElementById('activeCategoryHeading'),
+      itemCountLabel: document.getElementById('itemCountLabel'),
+      floatingCartBar: document.getElementById('floatingCartBar'),
+      cartCountBadge: document.getElementById('cartCountBadge'),
+      cartFloatingTotal: document.getElementById('cartFloatingTotal'),
+      openCartBtn: document.getElementById('openCartBtn'),
+      cartModal: document.getElementById('cartModal'),
+      closeCartModal: document.getElementById('closeCartModal'),
+      cartItemsContainer: document.getElementById('cartItemsContainer'),
+      couponInput: document.getElementById('couponInput'),
+      applyCouponBtn: document.getElementById('applyCouponBtn'),
+      couponMessage: document.getElementById('couponMessage'),
+      billSubtotal: document.getElementById('billSubtotal'),
+      billDiscountRow: document.getElementById('billDiscountRow'),
+      billCouponCode: document.getElementById('billCouponCode'),
+      billDiscount: document.getElementById('billDiscount'),
+      billDelivery: document.getElementById('billDelivery'),
+      billTotal: document.getElementById('billTotal'),
+      checkoutForm: document.getElementById('checkoutForm'),
+      custName: document.getElementById('custName'),
+      custPhone: document.getElementById('custPhone'),
+      custPincode: document.getElementById('custPincode'),
+      custAddress: document.getElementById('custAddress'),
+      pincodeWarning: document.getElementById('pincodeWarning'),
+      checkoutBtnTotal: document.getElementById('checkoutBtnTotal'),
+      orderSuccessModal: document.getElementById('orderSuccessModal'),
+      receiptBox: document.getElementById('receiptBox'),
+      whatsappOrderLink: document.getElementById('whatsappOrderLink'),
+      closeSuccessModal: document.getElementById('closeSuccessModal'),
+      ordersHistoryList: document.getElementById('ordersHistoryList'),
+      ordersBadge: document.getElementById('ordersBadge'),
+      clearOrdersBtn: document.getElementById('clearOrdersBtn'),
+      headerEditMenuBtn: document.getElementById('headerEditMenuBtn'),
+      ownerLockIcon: document.getElementById('ownerLockIcon'),
+      ownerAuthModal: document.getElementById('ownerAuthModal'),
+      closeOwnerAuthModal: document.getElementById('closeOwnerAuthModal'),
+      ownerAuthForm: document.getElementById('ownerAuthForm'),
+      ownerAuthPhone: document.getElementById('ownerAuthPhone'),
+      ownerAuthPin: document.getElementById('ownerAuthPin'),
+      ownerAuthError: document.getElementById('ownerAuthError'),
+      lockOwnerSessionBtn: document.getElementById('lockOwnerSessionBtn'),
+      settingsModal: document.getElementById('settingsModal'),
+      closeSettingsModal: document.getElementById('closeSettingsModal'),
+      addMenuItemForm: document.getElementById('addMenuItemForm'),
+      newItemImageFile: document.getElementById('newItemImageFile'),
+      manageMenuList: document.getElementById('manageMenuList'),
+      resetMenuBtn: document.getElementById('resetMenuBtn'),
+      toast: document.getElementById('toast'),
+      toggleEditOffersBtn: document.getElementById('toggleEditOffersBtn'),
+      toggleEditOffersLabel: document.getElementById('toggleEditOffersLabel'),
+      offerEditorPanel: document.getElementById('offerEditorPanel'),
+      offersListContainer: document.getElementById('offersListContainer'),
+      saveOfferBtn: document.getElementById('saveOfferBtn'),
+      resetOffersBtn: document.getElementById('resetOffersBtn'),
+      cancelOfferEditBtn: document.getElementById('cancelOfferEditBtn'),
+      headerProfileBtn: document.getElementById('headerProfileBtn'),
+      headerProfileLabel: document.getElementById('headerProfileLabel'),
+      profileVerifiedDot: document.getElementById('profileVerifiedDot'),
+      profileVerifiedTopBadge: document.getElementById('profileVerifiedTopBadge'),
+      profileCustName: document.getElementById('profileCustName'),
+      profileCustPhone: document.getElementById('profileCustPhone'),
+      sendOtpBtn: document.getElementById('sendOtpBtn'),
+      otpVerifyBox: document.getElementById('otpVerifyBox'),
+      demoOtpHintBadge: document.getElementById('demoOtpHintBadge'),
+      profileOtpInput: document.getElementById('profileOtpInput'),
+      verifyOtpBtn: document.getElementById('verifyOtpBtn'),
+      otpStatusPill: document.getElementById('otpStatusPill'),
+      otpMessageText: document.getElementById('otpMessageText'),
+      captureLocationBtn: document.getElementById('captureLocationBtn'),
+      gpsStatusBadge: document.getElementById('gpsStatusBadge'),
+      locationResultBox: document.getElementById('locationResultBox'),
+      locationAddressText: document.getElementById('locationAddressText'),
+      locationCoordsText: document.getElementById('locationCoordsText'),
+      profilePincode: document.getElementById('profilePincode'),
+      profileAddress: document.getElementById('profileAddress'),
+      saveProfileBtn: document.getElementById('saveProfileBtn'),
+      profileSavedNotice: document.getElementById('profileSavedNotice'),
+      fillFromProfileBtn: document.getElementById('fillFromProfileBtn'),
+      checkoutUseGpsBtn: document.getElementById('checkoutUseGpsBtn')
+    };
+
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.toast.classList.add('hidden'), 2400);
+    }
+
+    function requireOwnerAccess(actionCallback) {
+      if (isOwnerUnlocked) {
+        actionCallback();
+        return;
+      }
+      pendingOwnerAction = actionCallback;
+      el.ownerAuthPhone.value = '';
+      el.ownerAuthPin.value = '';
+      el.ownerAuthError.classList.add('hidden');
+      el.ownerAuthModal.classList.remove('hidden');
+      setTimeout(() => el.ownerAuthPhone.focus(), 100);
+    }
+
+    function updateOwnerLockUI() {
+      if (el.ownerLockIcon) {
+        el.ownerLockIcon.textContent = isOwnerUnlocked ? '🔓' : '🔒';
+      }
+      if (el.toggleEditOffersBtn) {
+        const iconSpan = el.toggleEditOffersBtn.querySelector('span:first-child');
+        if (iconSpan && !editOffersMode) {
+          iconSpan.textContent = isOwnerUnlocked ? '✏️' : '🔒';
+        }
+      }
+    }
+
+    el.closeOwnerAuthModal.addEventListener('click', () => {
+      pendingOwnerAction = null;
+      el.ownerAuthModal.classList.add('hidden');
+    });
+
+    el.ownerAuthForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const phone = el.ownerAuthPhone.value.replace(/\D/g, '').slice(0, 10);
+      const pin = el.ownerAuthPin.value.trim();
+
+      if (phone === OWNER_PHONE && pin === OWNER_PIN) {
+        isOwnerUnlocked = true;
+        sessionStorage.setItem(STORAGE_KEYS.OWNER_UNLOCKED, '1');
+        updateOwnerLockUI();
+        el.ownerAuthModal.classList.add('hidden');
+        showToast('Owner access unlocked');
+        const nextFn = pendingOwnerAction;
+        pendingOwnerAction = null;
+        if (typeof nextFn === 'function') nextFn();
+      } else {
+        el.ownerAuthError.textContent = 'गलत Owner नंबर या PIN! कृपया सही जानकारी दर्ज करें।';
+        el.ownerAuthError.classList.remove('hidden');
+      }
+    });
+
+    el.lockOwnerSessionBtn.addEventListener('click', () => {
+      isOwnerUnlocked = false;
+      sessionStorage.removeItem(STORAGE_KEYS.OWNER_UNLOCKED);
+      editOffersMode = false;
+      el.offerEditorPanel.classList.add('hidden');
+      el.toggleEditOffersLabel.textContent = 'Edit Offers';
+      updateOwnerLockUI();
+      renderOffers();
+      el.settingsModal.classList.add('hidden');
+      showToast('Owner session locked');
+    });
+
+    function syncShopConfigUI() {
+      const timingStr = `${config.openTime} – ${config.closeTime}`;
+      document.getElementById('headerTimingText').textContent = `${config.shopIsOpen ? 'Open' : 'Closed'}: ${timingStr}`;
+      document.getElementById('bannerTimingText').textContent = timingStr;
+      document.getElementById('bannerPincodeText').textContent = config.allowedPincode;
+      document.getElementById('offerThresholdDisplay').textContent = config.freeDeliveryThreshold;
+      document.getElementById('freeDeliveryBadge').textContent = `₹${config.freeDeliveryThreshold}+ पर फ्री डिलीवरी`;
+      document.getElementById('headerOpenDot').className = `w-2 h-2 rounded-full shrink-0 ${config.shopIsOpen ? 'bg-green-400' : 'bg-red-400'}`;
+
+      document.getElementById('liveShopStatusBadge').innerHTML = config.shopIsOpen
+        ? `<span class="w-2.5 h-2.5 rounded-full bg-green-600 inline-block"></span><span>अभी खुला है (Open Now)</span>`
+        : `<span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span><span class="text-red-700">अभी बंद है (Closed Now)</span>`;
+
+      document.getElementById('codOptionCard').classList.toggle('hidden', !config.allowCod);
+      document.getElementById('upiOptionCard').classList.toggle('hidden', !config.allowUpi);
+      document.getElementById('checkoutUpiIdText').textContent = config.upiId || 'swadgalidhaba@upi';
+
+      const radios = Array.from(document.querySelectorAll('input[name="paymentMode"]'));
+      const checked = radios.find(r => r.checked && !r.closest('label').classList.contains('hidden'));
+      if (!checked) {
+        const firstVisible = radios.find(r => !r.closest('label').classList.contains('hidden'));
+        if (firstVisible) firstVisible.checked = true;
+      }
+      updatePaymentModeCards();
+    }
+
+    function updatePaymentModeCards() {
+      const mode = document.querySelector('input[name="paymentMode"]:checked')?.value || 'COD';
+      const codCard = document.getElementById('codOptionCard');
+      const upiCard = document.getElementById('upiOptionCard');
+      const upiBox = document.getElementById('upiPayInfoBox');
+
+      codCard.className = mode === 'COD'
+        ? 'flex items-center gap-2 p-2.5 rounded-xl border-2 border-dhabaGreen bg-dhabaCream cursor-pointer text-xs font-extrabold'
+        : 'flex items-center gap-2 p-2.5 rounded-xl border border-stone-300 bg-white cursor-pointer text-xs font-bold';
+
+      upiCard.className = mode === 'UPI'
+        ? 'flex items-center gap-2 p-2.5 rounded-xl border-2 border-dhabaGreen bg-dhabaCream cursor-pointer text-xs font-extrabold'
+        : 'flex items-center gap-2 p-2.5 rounded-xl border border-stone-300 bg-white cursor-pointer text-xs font-bold';
+
+      upiBox.classList.toggle('hidden', mode !== 'UPI');
+    }
+
+    document.querySelectorAll('input[name="paymentMode"]').forEach(radio => {
+      radio.addEventListener('change', updatePaymentModeCards);
+    });
+
+    function switchTab(tabName) {
+      ['menu', 'offers', 'orders', 'profile'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+      document.getElementById('searchContainer').classList.toggle('hidden', tabName !== 'menu');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === tabName;
+        btn.classList.toggle('text-dhabaGreen', active);
+        btn.classList.toggle('font-extrabold', active);
+        btn.classList.toggle('text-stone-500', !active);
+        btn.classList.toggle('font-semibold', !active);
+      });
+      if (tabName === 'orders') renderOrders();
+      if (tabName === 'offers') renderOffers();
+      if (tabName === 'profile') syncProfileUI();
+      updateFloatingCartBar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.nav));
+    });
+    el.headerProfileBtn.addEventListener('click', () => switchTab('profile'));
+
+    function renderCategories() {
+      el.categoryTabs.innerHTML = CATEGORIES.map(cat => {
+        const isActive = activeCategory === cat.id;
+        return `<button type="button" data-cat="${cat.id}" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition cursor-pointer ${
+          isActive ? 'bg-dhabaGreen text-white shadow' : 'bg-dhabaCard text-dhabaCharcoal border border-stone-200 hover:border-dhabaGreen'
+        }">${cat.label}</button>`;
+      }).join('');
+
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderCategories();
+          renderMenu();
+        });
+      });
+    }
+
+    function renderMenu() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = menuItems.filter(item => {
+        const catMatch = activeCategory === 'All' || item.category === activeCategory;
+        const searchMatch = !q || item.name.toLowerCase().includes(q) || (item.desc || '').toLowerCase().includes(q);
+        return catMatch && searchMatch;
+      });
+
+      const currentCatObj = CATEGORIES.find(c => c.id === activeCategory);
+      el.activeCategoryHeading.textContent = q ? `"${searchQuery}" के परिणाम` : (currentCatObj ? currentCatObj.label : 'मेनू');
+      el.itemCountLabel.textContent = `${filtered.length} व्यंजन`;
+
+      if (!filtered.length) {
+        el.menuList.innerHTML = `<div class="bg-dhabaCard rounded-2xl p-6 text-center border border-stone-200 space-y-2">
+          <p class="text-2xl">🍽️</p>
+          <p class="text-sm font-bold text-stone-700">कोई व्यंजन नहीं मिला</p>
+          <p class="text-xs text-stone-500">दूसरी कैटेगरी चुनें या खोज शब्द बदलें।</p>
+        </div>`;
+        return;
+      }
+
+      el.menuList.innerHTML = filtered.map(item => {
+        const qty = cart[item.id] || 0;
+        const imgSrc = item.image || makeDishThumb(item.name.slice(0, 6), '#FEF3C7', '#D97706');
+        return `<div class="bg-dhabaCard rounded-2xl p-3 border border-stone-200/90 shadow-sm flex items-center justify-between gap-3 ${!item.available ? 'opacity-60' : ''}">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="w-3.5 h-3.5 border border-green-700 rounded-xs flex items-center justify-center shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-green-700"></span></span>
+              <span class="text-[10px] font-bold text-stone-500 uppercase tracking-wide">${item.category}</span>
+            </div>
+            <h4 class="text-sm font-extrabold text-dhabaCharcoal leading-snug truncate">${item.name}</h4>
+            <p class="text-[11px] text-stone-600 line-clamp-2 mt-0.5 leading-relaxed">${item.desc || ''}</p>
+            <p class="text-sm font-extrabold text-dhabaGreen mt-1.5">₹${item.price}</p>
+          </div>
+
+          <div class="flex flex-col items-center shrink-0 w-24">
+            <img src="${imgSrc}" alt="${item.name}" class="w-20 h-20 rounded-xl object-cover border border-stone-200 bg-stone-100" onerror="this.src='${makeDishThumb('स्वादिष्ट', '#FEF3C7', '#D97706')}'" />
+            <div class="-mt-3 z-10">
+              ${!item.available
+                ? `<span class="bg-stone-200 text-stone-600 text-[10px] font-extrabold px-2.5 py-1 rounded-lg shadow">उपलब्ध नहीं</span>`
+                : qty === 0
+                  ? `<button type="button" data-add="${item.id}" class="add-item-btn bg-dhabaGold hover:bg-yellow-400 text-dhabaCharcoal font-extrabold text-xs px-4 py-1.5 rounded-lg shadow border border-yellow-500/40 active:scale-95 transition cursor-pointer">ADD +</button>`
+                  : `<div class="flex items-center bg-dhabaGreen text-white rounded-lg shadow overflow-hidden text-xs font-extrabold">
+                      <button type="button" data-dec="${item.id}" class="dec-item-btn px-2.5 py-1 hover:bg-dhabaGreenDark cursor-pointer">−</button>
+                      <span class="px-2 py-1 bg-white text-dhabaCharcoal">${qty}</span>
+                      <button type="button" data-inc="${item.id}" class="inc-item-btn px-2.5 py-1 hover:bg-dhabaGreenDark cursor-pointer">+</button>
+                    </div>`
+              }
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      document.querySelectorAll('.add-item-btn, .inc-item-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.add || btn.dataset.inc;
+          cart[id] = (cart[id] || 0) + 1;
+          renderMenu();
+          updateFloatingCartBar();
+          showToast('कार्ट में जोड़ा गया');
+        });
+      });
+
+      document.querySelectorAll('.dec-item-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.dec;
+          if ((cart[id] || 0) > 1) cart[id] -= 1;
+          else delete cart[id];
+          renderMenu();
+          updateFloatingCartBar();
+        });
+      });
+    }
+
+    el.searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      el.clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      renderMenu();
+    });
+
+    el.clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      el.searchInput.value = '';
+      el.clearSearchBtn.classList.add('hidden');
+      renderMenu();
+    });
+        function getSubtotal() {
+      return Object.entries(cart).reduce((sum, [id, qty]) => {
+        const item = menuItems.find(m => m.id === id);
+        return sum + (item ? item.price * qty : 0);
+      }, 0);
+    }
+
+    function getTotalQty() {
+      return Object.values(cart).reduce((a, b) => a + b, 0);
+    }
+
+    function calculateDiscount(subtotal, offerObj) {
+      if (!offerObj || subtotal <= 0) return 0;
+      if (offerObj.minOrder && subtotal < offerObj.minOrder) return 0;
+      let disc = offerObj.type === 'flat' ? Number(offerObj.value) : Math.round((subtotal * Number(offerObj.value)) / 100);
+      if (offerObj.maxDiscount && offerObj.maxDiscount > 0) disc = Math.min(disc, Number(offerObj.maxDiscount));
+      return Math.min(disc, subtotal);
+    }
+
+    function getBillDetails() {
+      const subtotal = getSubtotal();
+      let discount = 0;
+      let validCoupon = null;
+      if (appliedCoupon) {
+        const found = offers.find(o => o.code.toUpperCase() === appliedCoupon.toUpperCase());
+        if (found) {
+          if (!found.minOrder || subtotal >= found.minOrder) {
+            discount = calculateDiscount(subtotal, found);
+            validCoupon = found.code;
           }
         }
       }
+      const afterDisc = Math.max(0, subtotal - discount);
+      const deliveryFee = subtotal === 0 ? 0 : (subtotal >= config.freeDeliveryThreshold ? 0 : config.deliveryFee);
+      const total = afterDisc + deliveryFee;
+      return { subtotal, discount, deliveryFee, total, validCoupon };
+    }
+
+    function updateFloatingCartBar() {
+      const qty = getTotalQty();
+      const { total } = getBillDetails();
+      const onOrdersTab = !document.getElementById('tab-orders').classList.contains('hidden');
+      if (qty > 0 && !onOrdersTab) {
+        el.floatingCartBar.classList.remove('hidden');
+        el.cartCountBadge.textContent = qty;
+        el.cartFloatingTotal.textContent = `₹${total}`;
+      } else {
+        el.floatingCartBar.classList.add('hidden');
+      }
+    }
+
+    function openCart() {
+      syncShopConfigUI();
+      if (profile.name && !el.custName.value) el.custName.value = profile.name;
+      if (profile.phone && !el.custPhone.value) el.custPhone.value = profile.phone;
+      if (profile.pincode) el.custPincode.value = profile.pincode;
+      if (profile.address && !el.custAddress.value) el.custAddress.value = profile.address;
+      renderCartModal();
+      el.cartModal.classList.remove('hidden');
+    }
+
+    el.openCartBtn.addEventListener('click', openCart);
+    el.closeCartModal.addEventListener('click', () => el.cartModal.classList.add('hidden'));
+
+    function renderCartModal() {
+      const entries = Object.entries(cart).filter(([, q]) => q > 0);
+      if (!entries.length) {
+        el.cartItemsContainer.innerHTML = `<div class="bg-dhabaCard rounded-2xl p-5 text-center border border-stone-200">
+          <p class="text-sm font-bold text-stone-600">आपकी कार्ट खाली है</p>
+          <p class="text-xs text-stone-500 mt-1">मेनू से व्यंजन जोड़ें।</p>
+        </div>`;
+      } else {
+        el.cartItemsContainer.innerHTML = entries.map(([id, qty]) => {
+          const item = menuItems.find(m => m.id === id);
+          if (!item) return '';
+          return `<div class="bg-dhabaCard rounded-2xl p-3 border border-stone-200 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h5 class="text-xs font-extrabold text-dhabaCharcoal truncate">${item.name}</h5>
+              <p class="text-[11px] text-stone-500">₹${item.price} × ${qty} = <span class="font-bold text-dhabaGreen">₹${item.price * qty}</span></p>
+            </div>
+            <div class="flex items-center bg-stone-100 rounded-lg border border-stone-300 text-xs font-extrabold shrink-0">
+              <button type="button" data-cdec="${id}" class="c-dec px-2.5 py-1 hover:bg-stone-200 cursor-pointer">−</button>
+              <span class="px-2 py-1 bg-white">${qty}</span>
+              <button type="button" data-cinc="${id}" class="c-inc px-2.5 py-1 hover:bg-stone-200 cursor-pointer">+</button>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      document.querySelectorAll('.c-inc').forEach(b => b.addEventListener('click', () => {
+        cart[b.dataset.cinc] = (cart[b.dataset.cinc] || 0) + 1;
+        renderCartModal(); renderMenu(); updateFloatingCartBar();
+      }));
+      document.querySelectorAll('.c-dec').forEach(b => b.addEventListener('click', () => {
+        const id = b.dataset.cdec;
+        if (cart[id] > 1) cart[id] -= 1; else delete cart[id];
+        renderCartModal(); renderMenu(); updateFloatingCartBar();
+      }));
+
+      const bill = getBillDetails();
+      el.billSubtotal.textContent = `₹${bill.subtotal}`;
+      if (bill.discount > 0 && bill.validCoupon) {
+        el.billDiscountRow.classList.remove('hidden');
+        el.billCouponCode.textContent = bill.validCoupon;
+        el.billDiscount.textContent = `-₹${bill.discount}`;
+      } else {
+        el.billDiscountRow.classList.add('hidden');
+      }
+      el.billDelivery.textContent = bill.subtotal === 0 ? '₹0' : (bill.deliveryFee === 0 ? 'FREE 🎉' : `₹${bill.deliveryFee}`);
+      el.billTotal.textContent = `₹${bill.total}`;
+      el.checkoutBtnTotal.textContent = `₹${bill.total}`;
+    }
+
+    function applyCouponCode(codeStr) {
+      const code = codeStr.trim().toUpperCase();
+      if (!code) {
+        appliedCoupon = null;
+        el.couponMessage.classList.add('hidden');
+        renderCartModal();
+        return;
+      }
+      const found = offers.find(o => o.code.toUpperCase() === code);
+      if (!found) {
+        appliedCoupon = null;
+        el.couponMessage.textContent = 'अमान्य कूपन कोड। ऑफर्स टैब देखें।';
+        el.couponMessage.className = 'text-xs font-bold text-red-600 block';
+        renderCartModal();
+        return;
+      }
+      const sub = getSubtotal();
+      if (found.minOrder && sub < found.minOrder) {
+        appliedCoupon = null;
+        el.couponMessage.textContent = `इस कूपन के लिए कम से कम ₹${found.minOrder} का ऑर्डर ज़रूरी है।`;
+        el.couponMessage.className = 'text-xs font-bold text-amber-700 block';
+        renderCartModal();
+        return;
+      }
+      appliedCoupon = found.code;
+      el.couponInput.value = found.code;
+      el.couponMessage.textContent = `✓ "${found.code}" कूपन लागू हो गया!`;
+      el.couponMessage.className = 'text-xs font-bold text-green-700 block';
+      renderCartModal();
+      updateFloatingCartBar();
+    }
+
+    el.applyCouponBtn.addEventListener('click', () => applyCouponCode(el.couponInput.value));
+
+    function renderOffers() {
+      if (!offers.length) {
+        el.offersListContainer.innerHTML = `<div class="bg-dhabaCard border border-stone-200 rounded-2xl p-4 text-center text-xs text-stone-500">अभी कोई ऑफर उपलब्ध नहीं है।</div>`;
+        return;
+      }
+      el.offersListContainer.innerHTML = offers.map(o => {
+        const badgeText = o.type === 'flat' ? `₹${o.value} OFF` : `${o.value}% OFF`;
+        return `<div class="bg-dhabaCard border-2 border-dashed border-dhabaGold rounded-2xl p-4 shadow-sm space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="bg-dhabaGreen text-dhabaGoldLight text-xs font-extrabold px-3 py-1 rounded-lg tracking-wider">${o.code}</span>
+            <span class="text-xs font-extrabold text-dhabaGreen">${badgeText}</span>
+          </div>
+          <h3 class="font-extrabold text-sm text-dhabaCharcoal pt-0.5">${o.title}</h3>
+          <p class="text-xs text-stone-600">${o.desc || ''}${o.minOrder ? ` • Min ₹${o.minOrder}` : ''}</p>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" data-use-coupon="${o.code}" class="use-coupon-btn bg-dhabaGold hover:bg-yellow-400 text-dhabaCharcoal font-extrabold text-xs px-3.5 py-1.5 rounded-xl cursor-pointer">कूपन लगाएं</button>
+            ${editOffersMode && isOwnerUnlocked ? `
+              <button type="button" data-edit-offer="${o.id}" class="edit-offer-btn bg-stone-200 hover:bg-stone-300 text-dhabaCharcoal font-bold text-xs px-3 py-1.5 rounded-xl cursor-pointer">Edit</button>
+              <button type="button" data-del-offer="${o.id}" class="del-offer-btn bg-red-100 hover:bg-red-200 text-red-700 font-bold text-xs px-3 py-1.5 rounded-xl cursor-pointer">Delete</button>
+            ` : ''}
+          </div>
+        </div>`;
+      }).join('');
+
+      document.querySelectorAll('.use-coupon-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const code = btn.dataset.useCoupon;
+          if (getTotalQty() === 0) {
+            switchTab('menu');
+            appliedCoupon = code;
+            el.couponInput.value = code;
+            showToast(`कूपन ${code} चुना गया — मेनू से आइटम जोड़ें!`);
+            return;
+          }
+          openCart();
+          applyCouponCode(code);
+        });
+      });
+
+      document.querySelectorAll('.edit-offer-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = offers.find(x => x.id === btn.dataset.editOffer);
+          if (!item) return;
+          document.getElementById('editOfferId').value = item.id;
+          document.getElementById('offerCodeInput').value = item.code;
+          document.getElementById('offerTitleInput').value = item.title;
+          document.getElementById('offerTypeSelect').value = item.type || 'percent';
+          document.getElementById('offerValueInput').value = item.value;
+          document.getElementById('offerMinOrderInput').value = item.minOrder || 0;
+          document.getElementById('offerMaxDiscountInput').value = item.maxDiscount || 0;
+          document.getElementById('offerDescInput').value = item.desc || '';
+          document.getElementById('offerEditorHeading').textContent = 'ऑफर एडिट करें';
+          el.cancelOfferEditBtn.classList.remove('hidden');
+        });
+      });
+
+      document.querySelectorAll('.del-offer-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          offers = offers.filter(x => x.id !== btn.dataset.delOffer);
+          saveJSON(STORAGE_KEYS.OFFERS, offers);
+          renderOffers();
+          showToast('ऑफर हटाया गया');
+        });
+      });
+    }
+
+    function resetOfferForm() {
+      document.getElementById('editOfferId').value = '';
+      document.getElementById('offerCodeInput').value = '';
+      document.getElementById('offerTitleInput').value = '';
+      document.getElementById('offerValueInput').value = '';
+      document.getElementById('offerMinOrderInput').value = '0';
+      document.getElementById('offerMaxDiscountInput').value = '0';
+      document.getElementById('offerDescInput').value = '';
+      document.getElementById('offerEditorHeading').textContent = '+ नया ऑफर जोड़ें / बदलें';
+      el.cancelOfferEditBtn.classList.add('hidden');
+    }
+
+    el.toggleEditOffersBtn.addEventListener('click', () => {
+      requireOwnerAccess(() => {
+        editOffersMode = !editOffersMode;
+        el.offerEditorPanel.classList.toggle('hidden', !editOffersMode);
+        el.toggleEditOffersLabel.textContent = editOffersMode ? 'Done' : 'Edit Offers';
+        const iconSpan = el.toggleEditOffersBtn.querySelector('span:first-child');
+        if (iconSpan && !editOffersMode) {
+          iconSpan.textContent = '✏️';
+        } else if (iconSpan && editOffersMode) {
+          iconSpan.textContent = '✓';
+        }
+        renderOffers();
+      });
+    });
+
+    el.cancelOfferEditBtn.addEventListener('click', resetOfferForm);
+
+    el.saveOfferBtn.addEventListener('click', () => {
+      requireOwnerAccess(() => {
+        const code = document.getElementById('offerCodeInput').value.trim().toUpperCase();
+        const title = document.getElementById('offerTitleInput').value.trim();
+        const type = document.getElementById('offerTypeSelect').value;
+        const value = Number(document.getElementById('offerValueInput').value);
+        const minOrder = Number(document.getElementById('offerMinOrderInput').value) || 0;
+        const maxDiscount = Number(document.getElementById('offerMaxDiscountInput').value) || 0;
+        const desc = document.getElementById('offerDescInput').value.trim();
+        const editId = document.getElementById('editOfferId').value;
+
+        if (!code || !title || !value || value <= 0) {
+          showToast('कृपया कूपन कोड, शीर्षक और छूट मान भरें');
+          return;
+        }
+
+        if (editId) {
+          offers = offers.map(o => o.id === editId ? { ...o, code, title, type, value, minOrder, maxDiscount, desc } : o);
+          showToast('ऑफर अपडेट हो गया');
+        } else {
+          offers.unshift({ id: 'offer-' + Date.now(), code, title, type, value, minOrder, maxDiscount, desc });
+          showToast('नया ऑफर जोड़ा गया');
+        }
+        saveJSON(STORAGE_KEYS.OFFERS, offers);
+        resetOfferForm();
+        renderOffers();
+      });
+    });
+
+    el.resetOffersBtn.addEventListener('click', () => {
+      requireOwnerAccess(() => {
+        offers = JSON.parse(JSON.stringify(DEFAULT_OFFERS));
+        saveJSON(STORAGE_KEYS.OFFERS, offers);
+        resetOfferForm();
+        renderOffers();
+        showToast('डिफ़ॉल्ट ऑफर्स बहाल किए गए');
+      });
+    });
+
+    function syncProfileUI() {
+      el.profileCustName.value = profile.name || '';
+      el.profileCustPhone.value = profile.phone || '';
+      el.profilePincode.value = profile.pincode || config.allowedPincode || '480661';
+      el.profileAddress.value = profile.address || '';
+
+      if (profile.otpVerified && profile.phone) {
+        el.otpStatusPill.textContent = '✓ Verified';
+        el.otpStatusPill.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-green-100 text-green-800';
+        el.profileVerifiedTopBadge.classList.remove('hidden');
+        el.profileVerifiedDot.classList.remove('hidden');
+        el.headerProfileLabel.textContent = 'Verified';
+      } else {
+        el.otpStatusPill.textContent = 'Unverified';
+        el.otpStatusPill.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        el.profileVerifiedTopBadge.classList.add('hidden');
+        el.profileVerifiedDot.classList.add('hidden');
+        el.headerProfileLabel.textContent = 'Profile';
+      }
+
+      if (profile.gpsAddress) {
+        el.gpsStatusBadge.textContent = 'GPS Active';
+        el.gpsStatusBadge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-green-100 text-green-800';
+        el.locationResultBox.classList.remove('hidden');
+        el.locationAddressText.textContent = profile.gpsAddress;
+        el.locationCoordsText.textContent = profile.gpsCoords || '';
+      }
+    }
+
+    el.sendOtpBtn.addEventListener('click', () => {
+      const phone = el.profileCustPhone.value.replace(/\D/g, '').slice(0, 10);
+      if (phone.length !== 10) {
+        el.otpMessageText.textContent = 'कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।';
+        el.otpMessageText.className = 'text-xs font-bold text-red-600 block';
+        return;
+      }
+      const code = String(Math.floor(1000 + Math.random() * 9000));
+      profile.phone = phone;
+      profile.otpSent = code;
+      profile.otpVerified = false;
+      saveJSON(STORAGE_KEYS.PROFILE, profile);
+
+      el.otpVerifyBox.classList.remove('hidden');
+      el.demoOtpHintBadge.textContent = `Demo OTP: ${code}`;
+      el.profileOtpInput.value = '';
+      el.otpMessageText.textContent = `+91 ${phone} के लिए OTP जनरेट हो गया है।`;
+      el.otpMessageText.className = 'text-xs font-bold text-dhabaGreen block';
+    });
+
+    el.verifyOtpBtn.addEventListener('click', () => {
+      const entered = el.profileOtpInput.value.trim();
+      if (profile.otpSent && entered === profile.otpSent) {
+        profile.otpVerified = true;
+        saveJSON(STORAGE_KEYS.PROFILE, profile);
+        syncProfileUI();
+        el.otpMessageText.textContent = '✓ मोबाइल नंबर सफलतापूर्वक सत्यापित हो गया!';
+        el.otpMessageText.className = 'text-xs font-bold text-green-700 block';
+        showToast('OTP Verified!');
+      } else {
+        el.otpMessageText.textContent = 'गलत OTP! कृपया सही 4 अंकों का OTP दर्ज करें।';
+        el.otpMessageText.className = 'text-xs font-bold text-red-600 block';
+      }
+    });
+
+    function captureCustomerLocation(onDone) {
+      if (!navigator.geolocation) {
+        showToast('इस डिवाइस में GPS उपलब्ध नहीं है');
+        return;
+      }
+      showToast('लाइव लोकेशन खोजी जा रही है...');
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lon = pos.coords.longitude.toFixed(6);
+          let resolvedAddr = `Seoni City (480661) • Lat: ${lat}, Lon: ${lon}`;
+          try {
+            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`);
+            if (res.ok) {
+              const data = await res.json();
+              if (data.display_name) resolvedAddr = data.display_name;
+            }
+          } catch (err) {}
+
+          profile.gpsAddress = resolvedAddr;
+          profile.gpsCoords = `GPS: ${lat}, ${lon}`;
+          if (!profile.address) profile.address = resolvedAddr;
+          saveJSON(STORAGE_KEYS.PROFILE, profile);
+          syncProfileUI();
+          showToast('लाइव लोकेशन कैप्चर हो गई');
+          if (typeof onDone === 'function') onDone(resolvedAddr);
+        },
+        () => {
+          showToast('लोकेशन अनुमति नहीं मिली—कृपया पता मैन्युअली लिखें');
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    el.captureLocationBtn.addEventListener('click', () => captureCustomerLocation());
+
+    el.saveProfileBtn.addEventListener('click', () => {
+      const name = el.profileCustName.value.trim();
+      const phone = el.profileCustPhone.value.replace(/\D/g, '').slice(0, 10);
+      const pin = el.profilePincode.value.trim();
+      const addr = el.profileAddress.value.trim();
+
+      if (!name || !addr) {
+        showToast('कृपया नाम और डिलीवरी पता भरें');
+        return;
+      }
+      if (pin !== config.allowedPincode) {
+        showToast(`डिलीवरी केवल Pincode ${config.allowedPincode} (सिवनी) के लिए है`);
+        return;
+      }
+
+      profile.name = name;
+      profile.phone = phone;
+      profile.pincode = pin;
+      profile.address = addr;
+      saveJSON(STORAGE_KEYS.PROFILE, profile);
+      syncProfileUI();
+      el.profileSavedNotice.classList.remove('hidden');
+      showToast('प्रोफ़ाइल सेव हो गई');
+    });
+
+    el.fillFromProfileBtn.addEventListener('click', () => {
+      if (profile.name) el.custName.value = profile.name;
+      if (profile.phone) el.custPhone.value = profile.phone;
+      if (profile.pincode) el.custPincode.value = profile.pincode;
+      if (profile.address) el.custAddress.value = profile.address;
+      showToast('प्रोफ़ाइल विवरण भर दिया गया');
+    });
+
+    el.checkoutUseGpsBtn.addEventListener('click', () => {
+      captureCustomerLocation((addr) => {
+        if (addr && !el.custAddress.value.trim()) el.custAddress.value = addr;
+      });
+    });
+        el.checkoutForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (getTotalQty() === 0) {
+        showToast('पहले मेनू से कम से कम एक आइटम चुनें');
+        return;
+      }
+      const pin = el.custPincode.value.trim();
+      if (pin !== config.allowedPincode) {
+        el.pincodeWarning.classList.remove('hidden');
+        return;
+      }
+      el.pincodeWarning.classList.add('hidden');
+
+      const name = el.custName.value.trim();
+      const phone = el.custPhone.value.trim();
+      const address = el.custAddress.value.trim();
+      const paymentMode = document.querySelector('input[name="paymentMode"]:checked')?.value || 'COD';
+      const bill = getBillDetails();
+
+      const itemsSummary = Object.entries(cart).map(([id, qty]) => {
+        const m = menuItems.find(x => x.id === id);
+        return m ? { name: m.name, qty, price: m.price } : null;
+      }).filter(Boolean);
+
+      const orderId = 'SGD-' + String(Math.floor(100000 + Math.random() * 900000));
+      const newOrder = {
+        id: orderId,
+        date: new Date().toLocaleString('hi-IN'),
+        customer: { name, phone, pincode: pin, address },
+        paymentMode,
+        upiId: paymentMode === 'UPI' ? (config.upiId || 'swadgalidhaba@upi') : '',
+        items: itemsSummary,
+        subtotal: bill.subtotal,
+        discount: bill.discount,
+        deliveryFee: bill.deliveryFee,
+        total: bill.total,
+        status: 'Confirmed'
+      };
+
+      orders.unshift(newOrder);
+      saveJSON(STORAGE_KEYS.ORDERS, orders);
+      updateOrdersBadge();
+
+      el.receiptBox.innerHTML = `
+        <p><span class="font-bold">ऑर्डर ID:</span> ${orderId}</p>
+        <p><span class="font-bold">ग्राहक:</span> ${name} (${phone})</p>
+        <p><span class="font-bold">पता:</span> ${address} - ${pin}</p>
+        <p><span class="font-bold">पेमेंट:</span> ${paymentMode === 'UPI' ? `Pay Online (UPI: ${newOrder.upiId})` : 'Cash on Delivery (COD)'}</p>
+        <p class="pt-1 border-t border-stone-200 font-extrabold text-dhabaGreen text-sm">कुल राशि: ₹${bill.total}</p>
+      `;
+
+      const lines = [
+        `*${config.shopNameHi} (${config.shopNameEn})*`,
+        `नया ऑर्डर: *${orderId}*`,
+        `ग्राहक: ${name} (${phone})`,
+        `पता: ${address}, Seoni (${pin})`,
+        `भुगतान: ${paymentMode === 'UPI' ? `UPI (${newOrder.upiId})` : 'Cash on Delivery'}`,
+        `---`,
+        ...itemsSummary.map(i => `• ${i.name} × ${i.qty} = ₹${i.price * i.qty}`),
+        `---`,
+        bill.discount > 0 ? `छूट: -₹${bill.discount}` : null,
+        `डिलीवरी: ${bill.deliveryFee === 0 ? 'FREE' : '₹' + bill.deliveryFee}`,
+        `*कुल राशि: ₹${bill.total}*`
+      ].filter(Boolean).join('\n');
+
+      const waNum = (config.whatsappNumber || OWNER_PHONE).replace(/\D/g, '');
+      el.whatsappOrderLink.href = `https://wa.me/${waNum}?text=${encodeURIComponent(lines)}`;
+
+      cart = {};
+      appliedCoupon = null;
+      el.couponInput.value = '';
+      el.couponMessage.classList.add('hidden');
+      renderMenu();
+      updateFloatingCartBar();
+      el.cartModal.classList.add('hidden');
+      el.orderSuccessModal.classList.remove('hidden');
+    });
+
+    el.closeSuccessModal.addEventListener('click', () => {
+      el.orderSuccessModal.classList.add('hidden');
+      switchTab('menu');
+    });
+
+    function updateOrdersBadge() {
+      if (orders.length > 0) {
+        el.ordersBadge.textContent = orders.length;
+        el.ordersBadge.classList.remove('hidden');
+      } else {
+        el.ordersBadge.classList.add('hidden');
+      }
+    }
+
+    function renderOrders() {
+      if (!orders.length) {
+        el.ordersHistoryList.innerHTML = `<div class="bg-dhabaCard rounded-2xl p-6 text-center border border-stone-200 space-y-1.5">
+          <p class="text-2xl">🧾</p>
+          <p class="text-sm font-bold text-stone-700">अभी कोई ऑर्डर नहीं है</p>
+          <p class="text-xs text-stone-500">मेनू से स्वादिष्ट व्यंजन ऑर्डर करें।</p>
+        </div>`;
+        return;
+      }
+      el.ordersHistoryList.innerHTML = orders.map(ord => `
+        <div class="bg-dhabaCard rounded-2xl p-3.5 border border-stone-200 shadow-sm space-y-2 text-xs">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-2">
+            <div>
+              <span class="font-extrabold text-dhabaGreen">${ord.id}</span>
+              <span class="text-[11px] text-stone-500 ml-2">${ord.date}</span>
+            </div>
+            <span class="bg-green-100 text-green-800 font-extrabold px-2.5 py-0.5 rounded-full text-[10px]">${ord.status}</span>
+          </div>
+          <div class="space-y-1">
+            ${ord.items.map(i => `<div class="flex justify-between text-stone-700"><span>${i.name} × ${i.qty}</span><span class="font-bold">₹${i.price * i.qty}</span></div>`).join('')}
+          </div>
+          <div class="pt-1.5 border-t border-dashed border-stone-200 flex items-center justify-between">
+            <span class="text-[11px] font-bold text-stone-600">${ord.paymentMode === 'UPI' ? '📲 UPI' : '💵 COD'} • ${ord.customer?.pincode || '480661'}</span>
+            <span class="font-extrabold text-sm text-dhabaCharcoal">कुल: ₹${ord.total}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    el.clearOrdersBtn.addEventListener('click', () => {
+      orders = [];
+      saveJSON(STORAGE_KEYS.ORDERS, orders);
+      updateOrdersBadge();
+      renderOrders();
+      showToast('ऑर्डर हिस्ट्री साफ़ की गई');
+    });
+
+    const STEP_SUBTITLES = {
+      1: 'Step 1 of 5 • बेसिक ढाबा जानकारी और समय',
+      2: 'Step 2 of 5 • मेनू आइटम्स जोड़ें या बदलें',
+      3: 'Step 3 of 5 • ऑफर्स और कूपन प्रबंधन',
+      4: 'Step 4 of 5 • सिवनी डिलीवरी नियम',
+      5: 'Step 5 of 5 • WhatsApp व पेमेंट मोड (COD / UPI)'
     };
-  </script>
 
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
-      background-color: #E7E1D4;
-      color: #1E2421;
-      margin: 0;
-      -webkit-tap-highlight-color: transparent;
+    function setSettingsStep(stepNum) {
+      currentSettingsStep = Math.min(5, Math.max(1, stepNum));
+      document.querySelectorAll('.step-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`stepPanel-${currentSettingsStep}`).classList.remove('hidden');
+
+      document.querySelectorAll('.step-tab-btn').forEach(btn => {
+        const active = Number(btn.dataset.step) === currentSettingsStep;
+        btn.className = `step-tab-btn py-1.5 px-1 rounded-lg text-[10px] cursor-pointer truncate ${
+          active ? 'font-extrabold bg-dhabaGreen text-white' : 'font-bold bg-stone-100 text-stone-700'
+        }`;
+      });
+
+      document.getElementById('settingsStepSubtitle').textContent = STEP_SUBTITLES[currentSettingsStep];
+      document.getElementById('stepFooterIndicator').textContent = `Step ${currentSettingsStep} / 5`;
+      document.getElementById('prevStepBtn').disabled = currentSettingsStep === 1;
+      document.getElementById('nextStepBtn').textContent = currentSettingsStep === 5 ? 'पूर्ण ✓' : 'अगला →';
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    @keyframes slideUp {
-      from { transform: translateY(24px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+    function openSettingsModal(startStep = 1) {
+      requireOwnerAccess(() => {
+        document.getElementById('cfgShopNameHi').value = config.shopNameHi;
+        document.getElementById('cfgShopNameEn').value = config.shopNameEn;
+        document.getElementById('cfgOpenTime').value = config.openTime;
+        document.getElementById('cfgCloseTime').value = config.closeTime;
+        document.getElementById('cfgShopIsOpen').checked = !!config.shopIsOpen;
+        document.getElementById('cfgPincode').value = config.allowedPincode;
+        document.getElementById('cfgDeliveryFee').value = config.deliveryFee;
+        document.getElementById('cfgFreeThreshold').value = config.freeDeliveryThreshold;
+        document.getElementById('cfgWhatsapp').value = config.whatsappNumber;
+        document.getElementById('cfgAllowCod').checked = !!config.allowCod;
+        document.getElementById('cfgAllowUpi').checked = !!config.allowUpi;
+        document.getElementById('cfgUpiId').value = config.upiId || 'swadgalidhaba@upi';
+
+        renderManageMenu();
+        setSettingsStep(startStep);
+        el.settingsModal.classList.remove('hidden');
+      });
     }
-    .animate-slide-up { animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
-    .dhaba-pattern {
-      background-image: radial-gradient(rgba(234, 179, 8, 0.16) 1px, transparent 1px);
-      background-size: 14px 14px;
-    }
-    .brand-logo-frame {
-      background: radial-gradient(circle at center, #FDF8EE 65%, #EFE5CC 100%);
-      overflow: hidden;
-      position: relative;
-      border-radius: 9999px;
-      box-shadow: 0 0 14px rgba(217, 155, 38, 0.45);
-    }
-    .brand-logo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 9999px;
-      display: block;
-    }
-  </style>
-</head>
-<body class="min-h-screen flex justify-center items-start">
+    el.headerEditMenuBtn.addEventListener('click', () => openSettingsModal(1));
+    el.closeSettingsModal.addEventListener('click', () => el.settingsModal.classList.add('hidden'));
 
-  <div id="appShell" class="w-full max-w-[430px] min-h-screen bg-dhabaCream shadow-2xl relative flex flex-col overflow-x-hidden border-x border-stone-300/70">
+    document.querySelectorAll('.step-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => setSettingsStep(Number(btn.dataset.step)));
+    });
+    document.getElementById('prevStepBtn').addEventListener('click', () => setSettingsStep(currentSettingsStep - 1));
+    document.getElementById('nextStepBtn').addEventListener('click', () => {
+      if (currentSettingsStep < 5) setSettingsStep(currentSettingsStep + 1);
+      else el.settingsModal.classList.add('hidden');
+    });
 
-    <!-- Top Brand Header -->
-    <header class="bg-dhabaGreen text-dhabaCream dhaba-pattern pt-3.5 pb-3.5 px-3.5 rounded-b-3xl shadow-md sticky top-0 z-20">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-16 h-16 rounded-full border-2 border-dhabaGold shadow-lg shrink-0 brand-logo-frame ring-2 ring-dhabaGreenDark/40">
-            <img alt="स्वाद गली ढाबा लोगो" class="brand-logo-img sgd-brand-logo" />
-          </div>
-          <div class="min-w-0">
-            <h1 class="text-lg font-extrabold tracking-wide text-white leading-tight truncate">स्वाद गली ढाबा</h1>
-            <p class="text-[11px] font-semibold tracking-wider text-dhabaGold uppercase truncate">SWAD GALI DHABA</p>
-            <div class="mt-0.5 flex flex-wrap items-center gap-1">
-              <span class="inline-flex items-center gap-1 bg-white/15 border border-white/25 text-[10px] px-2 py-0.5 rounded-full font-semibold text-dhabaGoldLight">
-                <span class="w-2 h-2 rounded-full bg-green-400 inline-block"></span>
-                PURE VEG CITY DHABA
-              </span>
-            </div>
-          </div>
-        </div>
+    document.getElementById('saveDhabaInfoBtn').addEventListener('click', () => {
+      requireOwnerAccess(() => {
+        config.shopNameHi = document.getElementById('cfgShopNameHi').value.trim() || DEFAULT_CONFIG.shopNameHi;
+        config.shopNameEn = document.getElementById('cfgShopNameEn').value.trim() || DEFAULT_CONFIG.shopNameEn;
+        config.openTime = document.getElementById('cfgOpenTime').value.trim() || DEFAULT_CONFIG.openTime;
+        config.closeTime = document.getElementById('cfgCloseTime').value.trim() || DEFAULT_CONFIG.closeTime;
+        config.shopIsOpen = document.getElementById('cfgShopIsOpen').checked;
+        saveJSON(STORAGE_KEYS.CONFIG, config);
+        syncShopConfigUI();
+        showToast('Step 1 ढाबा जानकारी सेव हो गई');
+      });
+    });
 
-        <div class="flex flex-col gap-1.5 shrink-0">
-          <button type="button" id="headerProfileBtn" class="bg-white/15 hover:bg-white/25 text-white border border-dhabaGold/50 px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 transition active:scale-95 cursor-pointer">
-            <span>👤</span>
-            <span id="headerProfileLabel">Profile</span>
-          </button>
-          <button type="button" id="headerEditMenuBtn" class="bg-dhabaGold text-dhabaCharcoal hover:bg-yellow-400 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shadow flex items-center justify-center gap-1 transition active:scale-95 cursor-pointer">
-            <span id="ownerLockIcon">🔒</span>
-            <span>Settings</span>
-          </button>
-        </div>
-      </div>
+    document.getElementById('jumpToOffersTabBtn').addEventListener('click', () => {
+      requireOwnerAccess(() => {
+        el.settingsModal.classList.add('hidden');
+        switchTab('offers');
+      });
+    });
 
-      <div class="mt-2.5 bg-dhabaGreenDark/85 border border-dhabaGold/35 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 text-[10px]">
-        <div class="flex items-center gap-1.5 min-w-0">
-          <span id="headerOpenDot" class="w-2 h-2 rounded-full bg-green-400 shrink-0"></span>
-          <span id="headerTimingText" class="font-bold text-white truncate">Open: 10:30 AM – 10:00 PM</span>
-        </div>
-        <span class="bg-dhabaGold/20 text-dhabaGoldLight border border-dhabaGold/40 font-extrabold px-2 py-0.5 rounded-md shrink-0">
-          📍 Seoni 480661
-        </span>
-      </div>
+    document.getElementById('saveDeliveryCfgBtn').addEventListener('click', () => {
+      requireOwnerAccess(() => {
+        const pin = document.getElementById('cfgPincode').value.trim();
+        if (pin.length === 6) config.allowedPincode = pin;
+        config.deliveryFee = Math.max(0, Number(document.getElementById('cfgDeliveryFee').value) || 0);
+        config.freeDeliveryThreshold = Math.max(0, Number(document.getElementById('cfgFreeThreshold').value) || 0);
+        saveJSON(STORAGE_KEYS.CONFIG, config);
+        syncShopConfigUI();
+        updateFloatingCartBar();
+        showToast('Step 4 डिलीवरी नियम सेव हो गए');
+      });
+    });
 
-      <div id="searchContainer" class="mt-2.5 relative">
-        <input
-          type="text"
-          id="searchInput"
-          placeholder="डिश खोजें... (जैसे: पनीर, थाली, दाल, रोटी)"
-          class="w-full bg-dhabaCard text-dhabaCharcoal placeholder-stone-500 text-sm pl-9 pr-8 py-2 rounded-xl border border-dhabaGold/40 focus:outline-none focus:ring-2 focus:ring-dhabaGold shadow-inner"
-        />
-        <svg class="w-4 h-4 text-dhabaGreen absolute left-3 top-2.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-        </svg>
-        <button type="button" id="clearSearchBtn" class="hidden absolute right-2 top-1.5 text-stone-500 hover:text-dhabaCharcoal text-sm font-bold px-2 py-0.5 rounded cursor-pointer" aria-label="खोज साफ़ करें">✕</button>
-      </div>
-    </header>
+    document.getElementById('savePaymentCfgBtn').addEventListener('click', () => {
+      requireOwnerAccess(() => {
+        const cod = document.getElementById('cfgAllowCod').checked;
+        const upi = document.getElementById('cfgAllowUpi').checked;
+        if (!cod && !upi) {
+          showToast('कम से कम एक पेमेंट मोड (COD या UPI) चालू रखें');
+          return;
+        }
+        config.whatsappNumber = document.getElementById('cfgWhatsapp').value.replace(/\D/g, '') || OWNER_PHONE;
+        config.allowCod = cod;
+        config.allowUpi = upi;
+        config.upiId = document.getElementById('cfgUpiId').value.trim() || 'swadgalidhaba@upi';
+        saveJSON(STORAGE_KEYS.CONFIG, config);
+        syncShopConfigUI();
+        showToast('Step 5 पेमेंट सेटिंग्स सेव हो गईं');
+      });
+    });
 
-    <!-- Main Tab Content -->
-    <main class="flex-1 pb-28">
+    el.newItemImageFile.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) { uploadedItemImageDataUrl = ''; return; }
+      const reader = new FileReader();
+      reader.onload = () => { uploadedItemImageDataUrl = String(reader.result || ''); };
+      reader.readAsDataURL(file);
+    });
 
-      <!-- TAB 1: MENU -->
-      <section id="tab-menu" class="px-3.5 pt-3.5 space-y-3.5">
-        <div class="bg-gradient-to-r from-dhabaGreenDark via-dhabaGreen to-[#246652] rounded-2xl p-3.5 text-dhabaCream shadow-md border border-dhabaGold/50 relative overflow-hidden">
-          <div class="relative z-10 flex items-center justify-between gap-3">
-            <div class="flex-1 min-w-0">
-              <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                <span class="bg-dhabaGold text-dhabaCharcoal text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase">Seoni City Only</span>
-                <span class="bg-white/15 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">Pincode: <span id="bannerPincodeText">480661</span></span>
-              </div>
-              <h2 class="text-sm font-extrabold text-white leading-snug">Food Delivery Available Only in Seoni City (480661)</h2>
-              <p class="text-[11px] text-dhabaGoldLight font-semibold mt-1">🕒 Shop Open Timing: <span id="bannerTimingText">10:30 AM – 10:00 PM</span></p>
-            </div>
-            <div class="w-16 h-16 rounded-full border-2 border-dhabaGold shadow-lg shrink-0 brand-logo-frame">
-              <img alt="स्वाद गली ढाबा" class="brand-logo-img sgd-brand-logo" />
-            </div>
-          </div>
-          <div class="w-24 h-24 rounded-full bg-dhabaGold/15 absolute -right-6 -bottom-6 pointer-events-none"></div>
-        </div>
+    el.addMenuItemForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      requireOwnerAccess(() => {
+        const name = document.getElementById('newItemName').value.trim();
+        const category = document.getElementById('newItemCategory').value;
+        const price = Number(document.getElementById('newItemPrice').value);
+        const desc = document.getElementById('newItemDesc').value.trim();
+        const urlInput = document.getElementById('newItemImage').value.trim();
+        if (!name || !price || price <= 0) return;
 
-        <div class="flex items-center justify-between gap-2 bg-dhabaCard border border-stone-200 rounded-xl px-3 py-2 text-xs shadow-sm">
-          <div id="liveShopStatusBadge" class="flex items-center gap-1.5 text-dhabaGreen font-extrabold">
-            <span class="w-2.5 h-2.5 rounded-full bg-green-600 inline-block"></span>
-            <span>अभी खुला है (Open Now)</span>
-          </div>
-          <div id="freeDeliveryBadge" class="text-stone-700 font-bold">₹299+ पर फ्री डिलीवरी</div>
-        </div>
+        const finalImg = uploadedItemImageDataUrl || urlInput || makeDishThumb(name.slice(0, 6), '#FEF3C7', '#D97706');
+        menuItems.unshift({
+          id: 'item-' + Date.now(),
+          name,
+          category,
+          price,
+          desc: desc || 'ताज़ा और शुद्ध शाकाहारी व्यंजन',
+          available: true,
+          image: finalImg
+        });
+        saveJSON(STORAGE_KEYS.MENU, menuItems);
+        el.addMenuItemForm.reset();
+        uploadedItemImageDataUrl = '';
+        renderMenu();
+        renderManageMenu();
+        showToast(`"${name}" मेनू में जुड़ गया`);
+      });
+    });
 
-        <div class="sticky top-[168px] z-10 bg-dhabaCream/95 backdrop-blur-sm py-2 -mx-3.5 px-3.5 border-b border-stone-200/70">
-          <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
-        </div>
-
-        <div>
-          <div class="flex items-center justify-between mb-2.5">
-            <h3 id="activeCategoryHeading" class="text-sm font-extrabold text-dhabaCharcoal">सभी व्यंजन (All Menu Items)</h3>
-            <span id="itemCountLabel" class="text-xs text-stone-500 font-semibold"></span>
-          </div>
-          <div id="menuList" class="space-y-3"></div>
-        </div>
-      </section>
-
-      <!-- TAB 2: OFFERS -->
-      <section id="tab-offers" class="hidden px-3.5 pt-4 space-y-4">
-        <div class="bg-dhabaGreen text-white rounded-2xl p-4 shadow-md border border-dhabaGold/40 flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base font-extrabold">खास ऑफर्स और कूपन</h2>
-            <p class="text-[11px] text-dhabaCream/90 mt-0.5">ग्राहकों के लिए ऑफर्स चुनें या एडिट करें (Owner Only)</p>
-          </div>
-          <button type="button" id="toggleEditOffersBtn" class="bg-dhabaGold hover:bg-yellow-400 text-dhabaCharcoal font-extrabold text-xs px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition active:scale-95 cursor-pointer shrink-0">
-            <span>🔒</span>
-            <span id="toggleEditOffersLabel">Edit Offers</span>
-          </button>
-        </div>
-
-        <div id="offerEditorPanel" class="hidden bg-dhabaCard border-2 border-dhabaGold rounded-2xl p-4 shadow-md space-y-3 animate-slide-up">
-          <div class="flex items-center justify-between border-b border-stone-200 pb-2">
-            <h3 id="offerEditorHeading" class="text-sm font-extrabold text-dhabaGreen">+ नया ऑफर जोड़ें / बदलें</h3>
-            <button type="button" id="cancelOfferEditBtn" class="hidden text-xs font-bold text-red-600 underline cursor-pointer">Cancel Edit</button>
-          </div>
-          <input type="hidden" id="editOfferId" value="" />
-          <div class="space-y-2.5">
-            <div>
-              <label for="offerCodeInput" class="block text-xs font-bold text-stone-700 mb-1">कूपन कोड *</label>
-              <input type="text" id="offerCodeInput" placeholder="जैसे: SWAD15 या SEONI50" class="w-full text-sm uppercase px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white" />
-            </div>
-            <div>
-              <label for="offerTitleInput" class="block text-xs font-bold text-stone-700 mb-1">ऑफर का शीर्षक *</label>
-              <input type="text" id="offerTitleInput" placeholder="जैसे: फर्स्ट ऑर्डर व ढाबा थाली स्पेशल" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white" />
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label for="offerTypeSelect" class="block text-xs font-bold text-stone-700 mb-1">छूट का प्रकार</label>
-                <select id="offerTypeSelect" class="w-full text-xs font-bold px-3 py-2.5 rounded-xl border border-stone-300 bg-white">
-                  <option value="percent">प्रतिशत (% OFF)</option>
-                  <option value="flat">सीधी छूट (₹ Flat OFF)</option>
-                </select>
-              </div>
-              <div>
-                <label for="offerValueInput" class="block text-xs font-bold text-stone-700 mb-1">छूट मान (% या ₹) *</label>
-                <input type="number" id="offerValueInput" min="1" placeholder="15" class="w-full text-sm px-3 py-2 rounded-xl border border-stone-300 bg-white" />
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label for="offerMinOrderInput" class="block text-xs font-bold text-stone-700 mb-1">न्यूनतम ऑर्डर (₹)</label>
-                <input type="number" id="offerMinOrderInput" min="0" placeholder="0" class="w-full text-sm px-3 py-2 rounded-xl border border-stone-300 bg-white" />
-              </div>
-              <div>
-                <label for="offerMaxDiscountInput" class="block text-xs font-bold text-stone-700 mb-1">अधिकतम छूट (₹)</label>
-                <input type="number" id="offerMaxDiscountInput" min="0" placeholder="100" class="w-full text-sm px-3 py-2 rounded-xl border border-stone-300 bg-white" />
-              </div>
-            </div>
-            <div>
-              <label for="offerDescInput" class="block text-xs font-bold text-stone-700 mb-1">ऑफर विवरण</label>
-              <input type="text" id="offerDescInput" placeholder="जैसे: सिवनी शहर के सभी ऑर्डर पर लागू" class="w-full text-sm px-3.5 py-2 rounded-xl border border-stone-300 bg-white" />
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5 pt-1">
-            <button type="button" id="saveOfferBtn" class="w-full bg-dhabaGreen hover:bg-dhabaGreenDark text-white font-extrabold text-xs py-3 rounded-xl shadow transition cursor-pointer">💾 ऑफर सेव करें</button>
-            <button type="button" id="resetOffersBtn" class="w-full bg-stone-200 hover:bg-stone-300 text-dhabaCharcoal font-bold text-xs py-3 rounded-xl transition cursor-pointer">↺ Default Offers</button>
-          </div>
-        </div>
-
-        <div id="offersListContainer" class="space-y-3"></div>
-
-        <div class="bg-dhabaCard border border-stone-200 rounded-2xl p-4 shadow-sm space-y-1.5">
-          <div class="flex items-center justify-between">
-            <span class="bg-dhabaGold text-dhabaCharcoal text-xs font-extrabold px-2.5 py-1 rounded-lg">SEONI FREE DELIVERY</span>
-            <span class="text-xs font-bold text-dhabaGreen">Pincode 480661</span>
-          </div>
-          <h3 class="font-bold text-sm text-dhabaCharcoal pt-1">सिवनी शहर में मुफ्त होम डिलीवरी</h3>
-          <p class="text-xs text-stone-600">₹<span id="offerThresholdDisplay">299</span> या उससे अधिक के ऑर्डर पर डिलीवरी चार्ज बिल्कुल मुफ्त!</p>
-        </div>
-      </section>
-
-      <!-- TAB 3: ORDERS -->
-      <section id="tab-orders" class="hidden px-3.5 pt-4 space-y-4">
-        <div class="flex items-center justify-between">
-          <h2 class="text-lg font-extrabold text-dhabaGreen">मेरे ऑर्डर्स (Order History)</h2>
-          <button type="button" id="clearOrdersBtn" class="text-xs text-stone-500 hover:text-red-600 font-semibold underline cursor-pointer">Clear History</button>
-        </div>
-        <div id="ordersHistoryList" class="space-y-3"></div>
-      </section>
-
-      <!-- TAB 4: CUSTOMER PROFILE -->
-      <section id="tab-profile" class="hidden px-3.5 pt-4 space-y-4">
-        <div class="bg-dhabaGreen text-white rounded-2xl p-4 shadow-md border border-dhabaGold/50 flex items-center gap-3.5">
-          <div class="w-16 h-16 rounded-full border-2 border-dhabaGold shadow-lg shrink-0 brand-logo-frame">
-            <img alt="स्वाद गली ढाबा" class="brand-logo-img sgd-brand-logo" />
-          </div>
+    function renderManageMenu() {
+      el.manageMenuList.innerHTML = menuItems.map(item => `
+        <div class="flex items-center justify-between gap-2 bg-dhabaCream p-2 rounded-xl border border-stone-200 text-xs">
           <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-2 flex-wrap">
-              <h2 class="text-base font-extrabold text-white">कस्टमर प्रोफ़ाइल</h2>
-              <span id="profileVerifiedTopBadge" class="hidden bg-green-400 text-dhabaGreenDark text-[10px] font-extrabold px-2 py-0.5 rounded-full">✓ OTP Verified</span>
-            </div>
-            <p class="text-xs text-dhabaCream/90 mt-1">मोबाइल OTP सत्यापित करें, लाइव लोकेशन ऑन करें और सिवनी (480661) का पता सेव करें।</p>
+            <p class="font-extrabold text-dhabaCharcoal truncate">${item.name}</p>
+            <p class="text-[10px] text-stone-500">₹${item.price} • ${item.category}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-toggle-avail="${item.id}" class="avail-btn px-2 py-1 rounded-lg text-[10px] font-extrabold cursor-pointer ${item.available ? 'bg-green-100 text-green-800' : 'bg-stone-200 text-stone-600'}">${item.available ? 'ON' : 'OFF'}</button>
+            <button type="button" data-del-item="${item.id}" class="del-item-btn px-2 py-1 rounded-lg bg-red-100 text-red-700 font-bold text-[10px] cursor-pointer">✕</button>
           </div>
         </div>
+      `).join('');
 
-        <div class="bg-dhabaCard border border-stone-200 rounded-2xl p-4 shadow-sm space-y-3.5">
-          <div class="flex items-center justify-between border-b border-stone-200 pb-2">
-            <div class="flex items-center gap-2">
-              <span class="bg-dhabaGreen text-white text-xs font-extrabold px-2.5 py-0.5 rounded-lg">1 & 2</span>
-              <h3 class="text-sm font-extrabold text-dhabaCharcoal">मोबाइल नंबर और OTP वेरिफिकेशन</h3>
-            </div>
-            <span id="otpStatusPill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Unverified</span>
-          </div>
+      document.querySelectorAll('.avail-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          requireOwnerAccess(() => {
+            menuItems = menuItems.map(m => m.id === btn.dataset.toggleAvail ? { ...m, available: !m.available } : m);
+            saveJSON(STORAGE_KEYS.MENU, menuItems);
+            renderMenu();
+            renderManageMenu();
+          });
+        });
+      });
 
-          <div>
-            <label for="profileCustName" class="block text-xs font-bold text-stone-700 mb-1">कस्टमर का पूरा नाम *</label>
-            <input type="text" id="profileCustName" placeholder="जैसे: राहुल शर्मा" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-dhabaGreen" />
-          </div>
+      document.querySelectorAll('.del-item-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          requireOwnerAccess(() => {
+            menuItems = menuItems.filter(m => m.id !== btn.dataset.delItem);
+            delete cart[btn.dataset.delItem];
+            saveJSON(STORAGE_KEYS.MENU, menuItems);
+            renderMenu();
+            renderManageMenu();
+            updateFloatingCartBar();
+          });
+        });
+      });
+    }
 
-          <div>
-            <label for="profileCustPhone" class="block text-xs font-bold text-stone-700 mb-1">मोबाइल नंबर (10 अंक) *</label>
-            <div class="flex gap-2">
-              <div class="bg-stone-100 border border-stone-300 rounded-xl px-3 flex items-center text-sm font-bold text-stone-700 shrink-0">+91</div>
-              <input type="tel" id="profileCustPhone" maxlength="10" placeholder="98XXXXXXXX" class="flex-1 text-sm px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-dhabaGreen" />
-              <button type="button" id="sendOtpBtn" class="bg-dhabaGold hover:bg-yellow-400 text-dhabaCharcoal font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow transition active:scale-95 cursor-pointer shrink-0">OTP भेजें</button>
-            </div>
-            <p id="otpHelperText" class="text-[11px] text-stone-500 mt-1">OTP भेजने पर 4 अंकों का कोड जनरेट होगा।</p>
-          </div>
+    el.resetMenuBtn.addEventListener('click', () => {
+      requireOwnerAccess(() => {
+        menuItems = JSON.parse(JSON.stringify(DEFAULT_MENU));
+        cart = {};
+        saveJSON(STORAGE_KEYS.MENU, menuItems);
+        renderMenu();
+        renderManageMenu();
+        updateFloatingCartBar();
+        showToast('डिफ़ॉल्ट मेनू बहाल किया गया');
+      });
+    });
 
-          <div id="otpVerifyBox" class="hidden bg-dhabaCream border border-dhabaGold/50 rounded-xl p-3 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <label for="profileOtpInput" class="text-xs font-extrabold text-dhabaCharcoal">4-अंकों का OTP दर्ज करें</label>
-              <span id="demoOtpHintBadge" class="text-[11px] font-extrabold bg-dhabaGreen text-white px-2.5 py-0.5 rounded-full"></span>
-            </div>
-            <div class="flex gap-2">
-              <input type="tel" id="profileOtpInput" maxlength="4" placeholder="4-digit OTP" class="flex-1 text-sm tracking-widest font-bold text-center px-3 py-2 rounded-xl border border-stone-300 bg-white" />
-              <button type="button" id="verifyOtpBtn" class="bg-dhabaGreen hover:bg-dhabaGreenDark text-white font-extrabold text-xs px-4 py-2 rounded-xl shadow cursor-pointer">OTP सत्यापित करें</button>
-            </div>
-          </div>
-          <p id="otpMessageText" class="text-xs font-bold hidden"></p>
-        </div>
-
-        <div class="bg-dhabaCard border border-stone-200 rounded-2xl p-4 shadow-sm space-y-3">
-          <div class="flex items-center justify-between border-b border-stone-200 pb-2">
-            <div class="flex items-center gap-2">
-              <span class="bg-dhabaGreen text-white text-xs font-extrabold px-2.5 py-0.5 rounded-lg">3</span>
-              <h3 class="text-sm font-extrabold text-dhabaCharcoal">लाइव लोकेशन (GPS Location)</h3>
-            </div>
-            <span id="gpsStatusBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700">Not Captured</span>
-          </div>
-          <p class="text-xs text-stone-600">सटीक डिलीवरी के लिए अपनी लाइव लोकेशन कैप्चर करें (केवल सिवनी शहर 480661 के लिए)।</p>
-          <button type="button" id="captureLocationBtn" class="w-full bg-dhabaGreen hover:bg-dhabaGreenDark text-white font-extrabold text-xs py-2.5 rounded-xl shadow flex items-center justify-center gap-2 transition active:scale-95 cursor-pointer">
-            <span>📍</span>
-            <span>लाइव लोकेशन कैप्चर करें (Allow GPS)</span>
-          </button>
-          <div id="locationResultBox" class="hidden bg-dhabaCream border border-stone-200 rounded-xl p-3 text-xs space-y-1">
-            <p class="font-bold text-dhabaCharcoal">📌 <span id="locationAddressText">
+    // Initial Boot
+    applyBrandLogoEverywhere();
+    syncShopConfigUI();
+    renderCategories();
+    renderMenu();
+    renderOffers();
+    syncProfileUI();
+    updateOrdersBadge();
+    updateFloatingCartBar();
+    updateOwnerLockUI();
+  </script>
+</body>
+</html>
